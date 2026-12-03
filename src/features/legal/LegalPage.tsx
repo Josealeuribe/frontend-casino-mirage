@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import VolverInicio from "@/shared/components/VolverInicio";
 
 interface Props {
@@ -13,7 +13,22 @@ interface Props {
  *  Todas comparten título, fecha de vigencia y el botón "Volver al inicio" --
  *  aquí y no repetido cinco veces, para que ese botón se comporte igual en
  *  todas si algún día cambia. */
+/** true cuando la pagina legal se pinta dentro de una ventana (LegalModal):
+ *  entonces solo va el texto, sin titulo grande, marco ni "Volver". */
+export const LegalEmbebido = createContext(false);
+
 export default function LegalPage({ antetitulo, titulo, actualizado, children }: Props) {
+  const embebido = useContext(LegalEmbebido);
+  if (embebido) {
+    return (
+      <>
+        <p className="mb-4 text-xs" style={{ color: "rgba(237,232,252,0.4)" }}>
+          Última actualización: {actualizado}
+        </p>
+        <div className="legal-prosa">{children}</div>
+      </>
+    );
+  }
   return (
     <section className="px-4 py-20 md:py-28">
       <div className="mx-auto max-w-3xl">

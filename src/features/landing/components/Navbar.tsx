@@ -3,7 +3,9 @@ import { Menu } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useAuth } from "@/features/auth/AuthContext";
 import { NAV_LINKS, esVistaActiva } from "../navigation";
-import logoMirage from "@/imports/logo-mirage.png";
+import logoMirage from "@/imports/fichardo-mirage/logo-mirage-navidad-web.png";
+import { useBonoPendiente } from "@/shared/bonoPendiente";
+import AvisoBonoPendiente from "@/shared/components/AvisoBonoPendiente";
 
 const pillBase =
   "relative block px-4 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200";
@@ -15,9 +17,14 @@ const pillActive = "text-text";
 const pillIdle = "text-text/60 hover:text-text hover:bg-white/[0.06]";
 
 export default function Navbar() {
-  const { user, logout, openLogin } = useAuth();
+  const { user, logout, openLogin, openRegistro } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  // Si hay un bono de la ruleta sin reclamar (dentro de sus 30 minutos),
+  // "Registrarse" avisa primero en vez de ir directo al formulario.
+  const bonoPendiente = useBonoPendiente();
+  const [avisoBono, setAvisoBono] = useState(false);
+  const irARegistro = () => (bonoPendiente ? setAvisoBono(true) : openRegistro());
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -229,7 +236,7 @@ export default function Navbar() {
               Iniciar Sesión
             </button>
             <button
-              onClick={() => navigate("/registro")}
+              onClick={irARegistro}
               className="px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all duration-200"
               style={{
                 background: "#00C4D8",
@@ -299,7 +306,7 @@ export default function Navbar() {
                 Iniciar Sesión
               </button>
               <button
-                onClick={() => { navigate("/registro"); setMenuOpen(false); }}
+                onClick={() => { irARegistro(); setMenuOpen(false); }}
                 className="flex-1 rounded-full px-4 py-2.5 text-sm font-semibold transition-all duration-200"
                 style={{
                   background: "#00C4D8",
@@ -311,6 +318,10 @@ export default function Navbar() {
             </div>
           )}
         </div>
+      )}
+
+      {avisoBono && bonoPendiente && (
+        <AvisoBonoPendiente bono={bonoPendiente} onClose={() => setAvisoBono(false)} />
       )}
     </nav>
   );

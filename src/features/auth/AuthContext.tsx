@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import type { Prize } from "@/features/landing/data/prizes";
 import {
   ApiError,
   cerrarSesion,
@@ -56,6 +57,13 @@ interface AuthContextType {
   isLoginOpen: boolean;
   openLogin: () => void;
   closeLogin: () => void;
+  /** Ventana de registro sobre la vista actual (RegistroModal, montado en
+   *  LandingLayout). `contexto` lleva el ticket y el premio de la ruleta, o
+   *  `sinBono` para registrarse sin reclamar el bono pendiente. `null` =
+   *  cerrada. */
+  registro: ContextoRegistro | null;
+  openRegistro: (contexto?: ContextoRegistro) => void;
+  closeRegistro: () => void;
   /** El registro (POST /auth/register) ya devuelve un token de sesión igual
    *  que el login -- esto evita pedirle la contraseña otra vez justo después
    *  de que la escribió en el formulario. */
@@ -65,6 +73,12 @@ interface AuthContextType {
    *  CambiarPasswordObligatorioModal.tsx) desaparece sin tener que volver a
    *  pedir /auth/me. */
   marcarPasswordCambiada: () => void;
+}
+
+export interface ContextoRegistro {
+  ticket?: string | null;
+  prize?: Prize | null;
+  sinBono?: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -116,6 +130,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const openLogin = () => setIsLoginOpen(true);
   const closeLogin = () => setIsLoginOpen(false);
 
+  const [registro, setRegistro] = useState<ContextoRegistro | null>(null);
+  const openRegistro = (contexto: ContextoRegistro = {}) => {
+    setIsLoginOpen(false);
+    setRegistro(contexto);
+  };
+  const closeRegistro = () => setRegistro(null);
+
   const marcarPasswordCambiada = () => {
     setUser((u) => (u ? { ...u, debeCambiarPassword: false } : u));
   };
@@ -135,7 +156,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, login, logout, isLoginOpen, openLogin, closeLogin, setSessionFromRegistro, marcarPasswordCambiada }}
+      value={{
+        user,
+        loading,
+        login,
+        logout,
+        isLoginOpen,
+        openLogin,
+        closeLogin,
+        registro,
+        openRegistro,
+        closeRegistro,
+        setSessionFromRegistro,
+        marcarPasswordCambiada,
+      }}
     >
       {children}
     </AuthContext.Provider>

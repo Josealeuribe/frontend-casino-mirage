@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { X } from "lucide-react";
 import { useAuth } from "./AuthContext";
 import VolverInicio from "@/shared/components/VolverInicio";
-import logoMirage from "@/imports/logo-mirage.png";
+import logoMirage from "@/imports/fichardo-mirage/logo-mirage-navidad-web.png";
 
 export default function LoginModal() {
   const { login, closeLogin } = useAuth();

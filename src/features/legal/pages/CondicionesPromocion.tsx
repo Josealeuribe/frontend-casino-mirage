@@ -2,13 +2,14 @@ import LegalPage from "../LegalPage";
 import { PRIZES } from "@/features/landing/data/prizes";
 import { SEDES } from "@/shared/data/sedes";
 
-export default function CondicionesPromocion() {
+export const CONDICIONES_ACTUALIZADO = "16 de septiembre de 2026";
+
+/** El texto de las condiciones, sin marco. Lo usan la pagina
+ *  /legal/condiciones-promocion y la ventana "Ver terminos" de la ruleta
+ *  (TerminosModal), para que haya una sola copia del texto legal. */
+export function CondicionesPromocionContenido() {
   return (
-    <LegalPage
-      antetitulo="Legal"
-      titulo="Condiciones de la Promoción"
-      actualizado="16 de septiembre de 2026"
-    >
+    <>
       <h2>1. Nombre y vigencia</h2>
       <p>
         La promoción <strong>"Gira y Gana"</strong> de Centro Club Mirage está vigente desde su
@@ -86,6 +87,18 @@ export default function CondicionesPromocion() {
         juego autorizadas por Coljuegos. La participación implica la aceptación de estas
         condiciones y de los Términos y Condiciones generales del Sitio.
       </p>
+    </>
+  );
+}
+
+export default function CondicionesPromocion() {
+  return (
+    <LegalPage
+      antetitulo="Legal"
+      titulo="Condiciones de la Promoción"
+      actualizado={CONDICIONES_ACTUALIZADO}
+    >
+      <CondicionesPromocionContenido />
     </LegalPage>
   );
 }

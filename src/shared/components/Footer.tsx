@@ -2,7 +2,7 @@ import { Instagram, ShieldAlert } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router";
 import { useAuth } from "@/features/auth/AuthContext";
 import { NAV_LINKS, esVistaActiva } from "@/features/landing/navigation";
-import logoMirage from "@/imports/logo-mirage.png";
+import logoMirage from "@/imports/fichardo-mirage/logo-mirage-navidad-web.png";
 import logoSupersalud from "@/imports/logo-vigilado-supersalud.png";
 import logoColjuegos from "@/imports/logo-autoriza-coljuegos.webp";
 import imagenMayores18 from "@/imports/image+18.png";

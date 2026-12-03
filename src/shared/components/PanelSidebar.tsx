@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { LogOut } from "lucide-react";
 import { useAuth } from "@/features/auth/AuthContext";
-import logoMirage from "@/imports/logo-mirage.png";
+import logoMirage from "@/imports/fichardo-mirage/logo-mirage-navidad-web.png";
 
 export interface ModuloDef {
   id: string;

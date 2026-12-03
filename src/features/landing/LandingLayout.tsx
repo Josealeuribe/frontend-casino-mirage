@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "@/shared/components/Footer";
 import LoginModal from "@/features/auth/LoginModal";
+import RegistroModal from "@/features/registration/RegistroModal";
 import { useAuth } from "@/features/auth/AuthContext";
 import { useTituloVista } from "@/shared/hooks/useTituloVista";
 import { NAV_LINKS } from "./navigation";
@@ -11,7 +12,7 @@ import fondoArauca from "@/imports/tragamonedas-modal.avif";
 /** Marco comun de todas las vistas publicas: fondo, navbar y footer. Lo que
  *  cambia entre una opcion del navbar y otra es solo el <Outlet>. */
 export default function LandingLayout() {
-  const { isLoginOpen } = useAuth();
+  const { isLoginOpen, registro, closeRegistro } = useAuth();
   const { pathname } = useLocation();
 
   // El nombre de la pestaña sale de la misma lista que el navbar, asi que una
@@ -67,6 +68,7 @@ export default function LandingLayout() {
       </div>
 
       {isLoginOpen && <LoginModal />}
+      {registro && <RegistroModal contexto={registro} onClose={closeRegistro} />}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, Info, Calendar, Gift } from "lucide-react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
+import { useAuth } from "@/features/auth/AuthContext";
 import { mapPremioToPrize, type Prize } from "../data/prizes";
 import PrizeRevealModal from "../components/PrizeRevealModal";
 import BonosVigenciaModal from "../components/BonosVigenciaModal";
@@ -8,7 +9,13 @@ import Roulette3D from "../roulette/components/Roulette3D";
 import { TOTAL_POCKETS } from "../roulette/constants/roulette.constants";
 import type { RouletteSpinCommand } from "../roulette/types/roulette.types";
 import { useRuletaSonido } from "../roulette/hooks/useRuletaSonido";
-import fichardo from "@/imports/fichardo-mirage.png";
+// Fichardo navideno (copia "-web" de fichardo-mirage-navideño.png, 387x400).
+import fichardo from "@/imports/fichardo-mirage/fichardo-mirage-navideno-web.png";
+import TerminosModal from "../components/TerminosModal";
+import { ListaBoletos } from "../components/PrizesSection";
+import { guardarBonoPendiente, useBonoPendiente } from "@/shared/bonoPendiente";
+import { useCuentaRegresiva } from "@/shared/hooks/useCuentaRegresiva";
+import { PiGiftFill, PiTimerFill } from "react-icons/pi";
 import {
   ApiError,
   decodeTicketExpiraEnMs,
@@ -47,7 +54,7 @@ const DURACION_GIRO_MS = 5800;
  *  agotaron los giros en otra pestana), no se anima nada y se muestra el
  *  error en su lugar. */
 export default function RuletaPage() {
-  const navigate = useNavigate();
+  const { openRegistro } = useAuth();
   const { iniciarGiro, detenerGiro, reproducirPremio } = useRuletaSonido();
   const [spinning, setSpinning] = useState(false);
   const [spinsUsed, setSpinsUsed] = useState(0);
@@ -60,6 +67,12 @@ export default function RuletaPage() {
   const [cargandoGiro, setCargandoGiro] = useState(false);
   const [vigenciaHasta, setVigenciaHasta] = useState<Date | null>(null);
   const [showBonosModal, setShowBonosModal] = useState(false);
+  const [showTerminos, setShowTerminos] = useState(false);
+  // Bono ganado y aun sin reclamar: vive en localStorage 30 minutos (ver
+  // shared/bonoPendiente.ts), asi que sigue aqui aunque se cierre el
+  // navegador y se vuelva a entrar.
+  const bonoPendiente = useBonoPendiente();
+  const { etiqueta: bonoRestante } = useCuentaRegresiva(bonoPendiente?.expiraEnMs ?? null);
 
   // Al entrar, se consulta cuantos giros lleva este visitante -- asi el
   // contador es exacto desde el primer render y no asume que nadie ha
@@ -121,15 +134,14 @@ export default function RuletaPage() {
     if (!pendingResultado) return;
     detenerGiro();
     reproducirPremio();
-    setWonPrize(mapPremioToPrize(pendingResultado.premio));
+    const premioGanado = mapPremioToPrize(pendingResultado.premio);
+    setWonPrize(premioGanado);
     setSpinsUsed(pendingResultado.usados);
-    setPendingResultado((prev) => {
-      if (prev) {
-        sessionStorage.setItem("ccm_ultimo_ticket", prev.ticket);
-        setTicketExpiraEnMs(decodeTicketExpiraEnMs(prev.ticket));
-      }
-      return null;
-    });
+    // Se guarda en localStorage (no sessionStorage): asi el bono sobrevive a
+    // cerrar la pestana o el navegador durante sus 30 minutos.
+    guardarBonoPendiente(pendingResultado.ticket, premioGanado);
+    setTicketExpiraEnMs(decodeTicketExpiraEnMs(pendingResultado.ticket));
+    setPendingResultado(null);
     setSpinning(false);
     setShowResult(true);
   };
@@ -141,8 +153,10 @@ export default function RuletaPage() {
 
   const handleRegister = () => {
     setShowResult(false);
-    const ticket = sessionStorage.getItem("ccm_ultimo_ticket");
-    navigate("/registro", { state: { ticket, prize: wonPrize } });
+    // El formulario se abre en una ventana sobre la ruleta (RegistroModal),
+    // sin salir de esta vista.
+    const bono = bonoPendiente;
+    openRegistro(bono ? { ticket: bono.ticket, prize: bono.prize } : { ticket: null, prize: wonPrize });
   };
 
   return (
@@ -258,6 +272,40 @@ export default function RuletaPage() {
           </div>
         </div>
 
+        {/* Recordatorio: bono ganado antes (en esta visita o en una
+            anterior, aunque se haya cerrado el navegador) y aun sin reclamar. */}
+        {bonoPendiente && !showResult && !spinning && (
+          <div
+            className="relative z-10 mx-4 mt-5 flex w-full max-w-xl flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl px-4 py-3 text-sm sm:justify-between"
+            style={{
+              background: "linear-gradient(135deg, rgba(212,168,39,0.16), rgba(107,50,214,0.16))",
+              border: "1px solid rgba(212,168,39,0.4)",
+            }}
+          >
+            <span className="flex items-center gap-2 text-white">
+              <PiGiftFill size={18} style={{ color: "#ECC84C" }} />
+              Tienes un bono de{" "}
+              <strong style={{ color: "#ECC84C" }}>
+                ${bonoPendiente.prize.amount.toLocaleString("es-CO")}
+              </strong>{" "}
+              sin reclamar
+              {bonoRestante && (
+                <span className="inline-flex items-center gap-1 font-mono text-xs tabular-nums" style={{ color: "#FBE7A1" }}>
+                  <PiTimerFill size={13} /> {bonoRestante}
+                </span>
+              )}
+            </span>
+            <button
+              type="button"
+              onClick={handleRegister}
+              className="rounded-full px-4 py-1.5 text-xs font-black uppercase tracking-wider transition-all hover:brightness-110"
+              style={{ background: "linear-gradient(135deg, #F3D774, #D4A827)", color: "#2A1700" }}
+            >
+              Reclamar ahora
+            </button>
+          </div>
+        )}
+
         {/* La ruleta 3D real: gira con targetPocket y avisa al terminar.
             El tamano replica el que ya traia probado el motor original.
 
@@ -318,15 +366,18 @@ export default function RuletaPage() {
 
           <p className="mt-3 text-xs" style={{ color: "rgba(237,232,252,0.35)" }}>
             Un bono por persona ·{" "}
-            <Link
-              to="/legal/condiciones-promocion?from=ruleta"
+            {/* Abre las condiciones en una ventana sobre la ruleta, sin
+                salir de la vista: al cerrarla quedas en el mismo punto. */}
+            <button
+              type="button"
+              onClick={() => setShowTerminos(true)}
               className="underline underline-offset-2 transition-colors"
               style={{ color: "rgba(237,232,252,0.5)" }}
               onMouseEnter={(e) => { e.currentTarget.style.color = "#EDE8FC"; }}
               onMouseLeave={(e) => { e.currentTarget.style.color = "rgba(237,232,252,0.5)"; }}
             >
               Ver términos
-            </Link>
+            </button>
           </p>
 
           {/* Justo debajo de la ruleta: abre el modal con los 3 bonos y la
@@ -345,7 +396,32 @@ export default function RuletaPage() {
         </div>
       </section>
 
+      {/* Premios disponibles, en boletos compactos (tres en fila) */}
+      <section className="px-4 pb-24 md:px-8">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-10 text-center">
+            <p
+              className="text-xs font-semibold uppercase tracking-[0.28em]"
+              style={{ color: "#D4A827" }}
+            >
+              Premios disponibles
+            </p>
+            <h2
+              className="mt-3 text-3xl font-black text-white md:text-4xl"
+              style={{ letterSpacing: "-0.01em" }}
+            >
+              ¿Qué puedes ganar?
+            </h2>
+            <p className="mx-auto mt-3 max-w-md text-sm" style={{ color: "rgba(237,232,252,0.55)" }}>
+              La ruleta puede detenerse en cualquiera de estos tres bonos.
+            </p>
+          </div>
+          <ListaBoletos compacto />
+        </div>
+      </section>
+
       {showBonosModal && <BonosVigenciaModal onClose={() => setShowBonosModal(false)} />}
+      {showTerminos && <TerminosModal onClose={() => setShowTerminos(false)} />}
 
       {/* Prize reveal modal */}
       {showResult && wonPrize && (

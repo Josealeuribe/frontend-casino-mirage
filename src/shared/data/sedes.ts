@@ -6,12 +6,9 @@ export interface Sede {
   /** Dirección tal como se muestra al cliente. */
   direccion: string;
   ciudad: string;
-  /** [latitud, longitud] para el pin del mapa.
-   *
-   *  ⚠ APROXIMADAS. Están puestas sobre la Carrera 22 de Arauca para que el
-   *  mapa tenga algo que dibujar, pero NO se verificaron sobre el terreno.
-   *  Antes de publicar, saca las reales: abre Google Maps, clic derecho sobre
-   *  la puerta del local y "Copiar coordenadas" -- pega aquí ese par tal cual. */
+  /** [latitud, longitud] para el pin del mapa, en grados decimales.
+   *  Verificadas: las paso el cliente en grados/minutos/segundos (el valor
+   *  original queda en el comentario de cada sede). */
   coords: [number, number];
   /** Horario de atención, una línea por bloque. Opcional: hoy no está
    *  definido para ninguna sede, así que la tarjeta no lo pinta. */
@@ -24,14 +21,14 @@ export const SEDES: Sede[] = [
     nombre: "Centro Club Mirage 3",
     direccion: "Cra. 22 #21-07",
     ciudad: "Arauca",
-    coords: [7.0851, -70.7588],
+    coords: [7.085111, -70.758806], // 7°05'06.4"N 70°45'31.7"W
   },
   {
     clave: "mirage-2",
     nombre: "Centro Club Mirage No. 2",
     direccion: "Cra. 22 #20-49",
     ciudad: "Arauca",
-    coords: [7.0844, -70.7594],
+    coords: [7.084389, -70.759389], // 7°05'03.8"N 70°45'33.8"W
   },
 ];
 

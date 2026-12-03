@@ -1,5 +1,10 @@
 import { Link } from "react-router";
-import { RotateCw } from "lucide-react";
+// Iconos: react-icons. Los palos y el regalo salen de Game Icons
+// (game-icons.net, ilustrados y con tema de casino); la ficha del boton, de
+// Phosphor en su version rellena. Reemplazan los trazos simples de lucide y
+// los palos dibujados a mano que habia antes.
+import { GiSpades, GiHearts, GiDiamonds, GiClubs, GiPresent } from "react-icons/gi";
+import { PiPokerChipFill, PiUserCircleFill } from "react-icons/pi";
 import { useAuth } from "@/features/auth/AuthContext";
 import PrizesSection from "../components/PrizesSection";
 import HowItWorksSection from "../components/HowItWorksSection";
@@ -7,31 +12,16 @@ import VolverInicio from "@/shared/components/VolverInicio";
 import Roulette3D from "../roulette/components/Roulette3D";
 import Marquee from "@/shared/components/Marquee";
 import { MENSAJES_CINTA } from "../data/mensajesCinta";
-import fichardoBono from "@/imports/fichardo-mirage-bono.png";
+// Copia "-web" recortada al dibujo y reducida a 502x520 px; el original
+// (1254x1254, 1,8 MB) queda intacto en la misma carpeta.
+import fichardoBono from "@/imports/fichardo-mirage/fichardo-mirage-bono-web.png";
 
-/** Los cuatro palos de la baraja, dibujados como trazos simples en vez de
- *  glifos de texto -- el sitio no usa emoji en ningun lado (dependen del
- *  sistema operativo y se ven distinto en cada uno), asi que estos tampoco
- *  debian ser una excepcion. */
+/** Los cuatro palos de la baraja, de Game Icons. */
 const PALOS = {
-  pica: (
-    <>
-      <g transform="translate(12,11) scale(1,-1) translate(-12,-11)">
-        <path d="M12 19s-7-4.35-7-9.5A4.5 4.5 0 0112 7a4.5 4.5 0 019 2.5C21 14.65 12 19 12 19z" />
-      </g>
-      <path d="M9.5 15h5l1 6h-7z" />
-    </>
-  ),
-  corazon: <path d="M12 21s-7-4.35-7-9.5A4.5 4.5 0 0112 9a4.5 4.5 0 019 2.5C21 16.65 12 21 12 21z" />,
-  diamante: <path d="M12 3L20 13L12 23L4 13Z" />,
-  trebol: (
-    <>
-      <circle cx="12" cy="8" r="3.6" />
-      <circle cx="8.2" cy="13" r="3.6" />
-      <circle cx="15.8" cy="13" r="3.6" />
-      <path d="M10 15h4l1.2 6h-6.4z" />
-    </>
-  ),
+  pica: GiSpades,
+  corazon: GiHearts,
+  diamante: GiDiamonds,
+  trebol: GiClubs,
 } as const;
 
 /** Destello con forma de carta de casino. Decorativo puro (aria-hidden), asi
@@ -53,6 +43,7 @@ function CartaDestello({
   rotate?: number;
   delay?: number;
 }) {
+  const Palo = PALOS[palo];
   return (
     <div
       aria-hidden="true"
@@ -68,21 +59,20 @@ function CartaDestello({
         filter: `drop-shadow(0 0 10px ${color}99)`,
       }}
     >
-      <svg width={size} height={size * 1.42} viewBox="0 0 24 34" fill="none">
-        <rect
-          x="1"
-          y="1"
-          width="22"
-          height="32"
-          rx="4"
-          fill="rgba(14,11,40,0.6)"
-          stroke={color}
-          strokeWidth="1.4"
-        />
-        <g fill={color} transform="translate(0,4)">
-          {PALOS[palo]}
-        </g>
-      </svg>
+      {/* Carta: fondo oscuro con brillo del color del palo y el icono al
+          centro. */}
+      <div
+        className="flex items-center justify-center rounded-[22%]"
+        style={{
+          width: size,
+          height: size * 1.4,
+          background: `linear-gradient(150deg, ${color}33 0%, rgba(14,11,40,0.85) 55%)`,
+          border: `1.5px solid ${color}`,
+          boxShadow: `inset 0 1px 0 rgba(255,255,255,0.15)`,
+        }}
+      >
+        <Palo size={size * 0.62} color={color} />
+      </div>
     </div>
   );
 }
@@ -137,14 +127,15 @@ export default function GiraYGanaPage() {
         <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-6">
           <div className="flex flex-col items-center text-center animate-fade-in-up lg:items-start lg:text-left">
             <span
-              className="mb-5 inline-block rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-[0.22em]"
+              className="mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em]"
               style={{
-                color: "#00C4D8",
-                background: "rgba(0,196,216,0.1)",
-                border: "1px solid rgba(0,196,216,0.22)",
+                color: "#ECC84C",
+                background: "rgba(212,168,39,0.1)",
+                border: "1px solid rgba(212,168,39,0.3)",
               }}
             >
-              Promoción de Bienvenida
+              <GiPresent size={16} />
+              Bono de bienvenida
             </span>
 
             {/* Texto corto y directo a propósito: esta es la puerta de
@@ -152,12 +143,10 @@ export default function GiraYGanaPage() {
                 hacen Premios y Cómo Funciona, justo debajo. Aquí solo hay que
                 dar ganas de girar y de venir a la sede. */}
             <h1
-              className="mb-4 text-5xl font-black leading-tight text-white md:text-6xl"
-              style={{ letterSpacing: "-0.01em" }}
+              className="mb-5 text-5xl font-black leading-[1.05] text-white md:text-6xl xl:text-7xl"
+              style={{ letterSpacing: "-0.015em" }}
             >
-              Gira,
-              <br />
-              descubre y
+              Gira la ruleta
               <br />
               <span
                 style={{
@@ -166,13 +155,17 @@ export default function GiraYGanaPage() {
                   WebkitTextFillColor: "transparent",
                 }}
               >
-                celebra.
+                y gana tu bono.
               </span>
             </h1>
 
-            <p className="mb-9 max-w-lg text-base leading-relaxed" style={{ color: "rgba(237,232,252,0.55)" }}>
-              Cada giro tiene premio. Activa tu bono de bienvenida en la ruleta y vive la mejor
-              experiencia en Centro Club Mirage Arauca.
+            <p
+              className="mb-9 max-w-xl text-base leading-relaxed md:text-lg"
+              style={{ color: "rgba(237,232,252,0.7)" }}
+            >
+              Cada giro tiene premio. Haz tu giro, descubre al instante tu bono de bienvenida y
+              redímelo en nuestras sedes de{" "}
+              <strong className="font-bold text-white">Centro Club Mirage</strong> en Arauca.
             </p>
 
             <div className="flex flex-col items-center gap-3 sm:flex-row">
@@ -187,7 +180,7 @@ export default function GiraYGanaPage() {
                 onMouseEnter={(e) => { e.currentTarget.style.boxShadow = "0 8px 36px rgba(107,50,214,0.6)"; }}
                 onMouseLeave={(e) => { e.currentTarget.style.boxShadow = "0 6px 28px rgba(107,50,214,0.4)"; }}
               >
-                <RotateCw size={16} color="white" strokeWidth={1.6} />
+                <PiPokerChipFill size={20} />
                 Gira y Gana
               </Link>
 
@@ -196,7 +189,7 @@ export default function GiraYGanaPage() {
                   primario pero en contorno para no competir con el. */}
               <button
                 onClick={openLogin}
-                className="rounded-full px-8 py-3.5 text-sm font-bold transition-all duration-200"
+                className="flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-bold transition-all duration-200"
                 style={{
                   border: "1px solid rgba(255,255,255,0.16)",
                   color: "rgba(237,232,252,0.85)",
@@ -211,6 +204,7 @@ export default function GiraYGanaPage() {
                   e.currentTarget.style.background = "rgba(255,255,255,0.03)";
                 }}
               >
+                <PiUserCircleFill size={19} />
                 Ya tengo cuenta
               </button>
             </div>
@@ -221,7 +215,9 @@ export default function GiraYGanaPage() {
               asi que nunca intercepta clics destinados al resto de la pagina.
 
               relative para anclar la mascota, que se superpone en la esquina
-              inferior izquierda -- misma posicion que en la referencia. */}
+              inferior izquierda, junto a la ruleta. En escritorio sale un poco
+              hacia la columna del texto para que se vea grande sin tapar la
+              ruleta. */}
           <div className="relative h-[320px] w-full sm:h-[400px] lg:h-[440px]">
             <Roulette3D preview quality="high" className="h-full w-full" />
 
@@ -229,8 +225,8 @@ export default function GiraYGanaPage() {
               src={fichardoBono}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 left-0 z-10 w-28 -translate-x-3 translate-y-3 sm:w-36 sm:-translate-x-4 sm:translate-y-4 lg:w-40"
-              style={{ filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.45))" }}
+              className="pointer-events-none absolute bottom-0 left-0 z-10 w-40 translate-y-4 sm:w-52 lg:w-60 lg:-translate-x-10 xl:w-64 xl:-translate-x-16"
+              style={{ filter: "drop-shadow(0 16px 28px rgba(0,0,0,0.5))" }}
             />
 
             {/* Destellos con forma de carta, repartidos alrededor de la
@@ -278,7 +274,7 @@ export default function GiraYGanaPage() {
           onMouseEnter={(e) => { e.currentTarget.style.boxShadow = "0 8px 36px rgba(107,50,214,0.6)"; }}
           onMouseLeave={(e) => { e.currentTarget.style.boxShadow = "0 6px 28px rgba(107,50,214,0.4)"; }}
         >
-          <RotateCw size={16} color="white" strokeWidth={1.6} />
+          <PiPokerChipFill size={20} />
           Gira y Gana
         </Link>
       </div>

@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { RotateCw, Trophy, HelpCircle, MapPin } from "lucide-react";
 import Carousel, { type Slide } from "../components/Carousel";
 import VideoShowcase from "../components/VideoShowcase";
 import EventosProximos from "../components/EventosProximos";
@@ -21,6 +20,14 @@ import { SEDES } from "@/shared/data/sedes";
 import foto01 from "@/imports/imagen-casino-arauca-1-web.jpg";
 import foto02 from "@/imports/imagen-casino-arauca-4-web.jpg";
 import foto03 from "@/imports/imagen-casino-arauca-3-web.jpg";
+// Fotos de las tarjetas de Accesos rapidos. Mismo criterio que las del
+// carrusel: las "-web" son copias a 800px de ancho (60-110 KB) de los
+// originales (1,4-3,7 MB), que quedan intactos en la misma carpeta.
+import imgRuleta from "@/imports/accesos-rapidos-mirage/inicio-ruleta-web.jpg";
+import imgPremios from "@/imports/accesos-rapidos-mirage/inicio-premios-web.jpg";
+import imgComoFunciona from "@/imports/accesos-rapidos-mirage/inicio-como-funciona-web.jpg";
+import imgSedes from "@/imports/accesos-rapidos-mirage/inicio-sedes-web.jpg";
+import imgFaq from "@/imports/accesos-rapidos-mirage/inicio-faq-web.jpg";
 
 const SLIDES: Slide[] = [
   { src: foto03, alt: "Interior de Centro Club Mirage, Arauca" },
@@ -32,41 +39,50 @@ interface Acceso {
   to: string;
   titulo: string;
   desc: string;
-  icono: React.ReactNode;
+  imagen: string;
+  acento: string;
   destacado?: boolean;
 }
 
+// `acento` es un triplete RGB: .acceso-card (index.css) lo usa para armar
+// borde, brillo, titulo y sombra de cada tarjeta en su propio tono, todos
+// sacados de la paleta del @theme.
 const ACCESOS: Acceso[] = [
   {
     to: "/",
     titulo: "Gira y Gana",
-    desc: "Gira la ruleta y descubre tu bono de bienvenida.",
+    desc: "Gira la ruleta y gana tu bono",
     destacado: true,
-    icono: <RotateCw size={22} strokeWidth={1.5} />,
+    acento: "236,200,76", // gold-light
+    imagen: imgRuleta,
   },
   {
     to: "/premios",
     titulo: "Premios",
-    desc: "Bonos de $10.000, $20.000 y $50.000.",
-    icono: <Trophy size={22} strokeWidth={1.5} />,
+    desc: "Bonos y recompensas exclusivas",
+    acento: "212,168,39", // gold
+    imagen: imgPremios,
   },
   {
     to: "/como-funciona",
     titulo: "Cómo Funciona",
-    desc: "Tres pasos: gira, descubre y redime.",
-    icono: <HelpCircle size={22} strokeWidth={1.5} />,
+    desc: "Reclama tu bono en 3 pasos",
+    acento: "0,196,216", // cyan
+    imagen: imgComoFunciona,
   },
   {
     to: "/sedes",
     titulo: "Sedes",
-    desc: `${SEDES.length} locales en Arauca para redimir tu bono.`,
-    icono: <MapPin size={22} strokeWidth={1.5} />,
+    desc: "Encuentra la sede más cercana",
+    acento: "139,92,232", // purple-light
+    imagen: imgSedes,
   },
   {
     to: "/faq",
     titulo: "Preguntas",
-    desc: "Resolvemos las dudas más frecuentes.",
-    icono: <HelpCircle size={22} strokeWidth={1.5} />,
+    desc: "Resuelve tus dudas al instante",
+    acento: "58,126,240", // blue-light
+    imagen: imgFaq,
   },
 ];
 
@@ -138,45 +154,50 @@ export default function InicioPage() {
       {/* Accesos rápidos.
           Los tres apartados de abajo comparten el mismo py: antes cada uno
           traía el suyo y quedaban pegados de forma desigual. */}
-      <section className="px-4 py-28 md:py-40">
-        <div className="mx-auto max-w-5xl">
+      <section className="px-4 md:px-8 py-28 md:py-40">
+        <div className="mx-auto max-w-7xl">
           <TituloSeccion antetitulo="Explora" titulo="Accesos rápidos" />
 
-          {/* flex y no grid: son cinco tarjetas, y con un grid de tres
-              columnas las dos últimas quedaban pegadas a la izquierda con un
-              hueco a la derecha. Envolviendo con flex, la fila incompleta se
-              centra sola. Los anchos replican las columnas: 3 arriba, 2 abajo
-              (el resto del gap-4 repartido entre las tarjetas). */}
+          {/* Tarjetas con foto arriba y texto centrado abajo. Las cinco van en
+              una sola fila en escritorio; en pantallas menores se envuelven
+              con flex (no grid) para que la fila incompleta quede centrada
+              en vez de pegada a la izquierda. */}
           <div className="flex flex-wrap justify-center gap-4">
             {ACCESOS.map((a) => (
               <Link
                 key={a.to}
                 to={a.to}
-                className="group flex w-full items-start gap-4 rounded-2xl p-5 transition-all duration-300 sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.333%_-_0.667rem)]"
-                style={{
-                  background: "rgba(14,11,40,0.8)",
-                  border: a.destacado
-                    ? "1px solid rgba(212,168,39,0.4)"
-                    : "1px solid rgba(255,255,255,0.07)",
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(212,168,39,0.5)"; }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = a.destacado
-                    ? "rgba(212,168,39,0.4)"
-                    : "rgba(255,255,255,0.07)";
-                }}
+                data-destacado={a.destacado ? "true" : undefined}
+                className="acceso-card flex w-[calc(50%_-_0.5rem)] flex-col rounded-2xl sm:w-[calc(33.333%_-_0.667rem)] lg:w-[calc(20%_-_0.8rem)]"
+                style={{ "--acc": a.acento } as React.CSSProperties}
               >
-                <span
-                  className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl"
-                  style={{ background: "rgba(212,168,39,0.1)", color: "#D4A827" }}
-                >
-                  {a.icono}
+                <span className="acceso-foto relative block aspect-[4/3] overflow-hidden">
+                  <img
+                    src={a.imagen}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                  {a.destacado && (
+                    <span
+                      className="absolute left-2.5 top-2.5 rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wider shadow-lg"
+                      style={{
+                        background: "linear-gradient(90deg, #D4A827, #ECC84C)",
+                        color: "#1A1205",
+                      }}
+                    >
+                      Destacado
+                    </span>
+                  )}
                 </span>
-                <span className="min-w-0">
-                  <span className="block text-base font-bold text-white">{a.titulo}</span>
+                <span className="flex flex-1 flex-col items-center justify-center px-3 py-4 text-center">
+                  <span className="acceso-titulo text-sm font-bold tracking-tight text-white md:text-base">
+                    {a.titulo}
+                  </span>
                   <span
-                    className="mt-1 block text-sm leading-snug"
-                    style={{ color: "rgba(237,232,252,0.5)" }}
+                    className="mt-1 block text-xs leading-snug md:text-[13px]"
+                    style={{ color: "rgba(237,232,252,0.6)" }}
                   >
                     {a.desc}
                   </span>
@@ -188,8 +209,8 @@ export default function InicioPage() {
       </section>
 
       {/* Sedes con mapa */}
-      <section className="px-4 pb-28 md:pb-40">
-        <div className="mx-auto max-w-6xl">
+      <section className="px-4 md:px-8 pb-28 md:pb-40">
+        <div className="mx-auto max-w-7xl">
           <TituloSeccion
             antetitulo={`${SEDES.length} sedes en Arauca`}
             titulo="Nuestras Sedes"
@@ -199,8 +220,8 @@ export default function InicioPage() {
       </section>
 
       {/* Los videos del local: información general del casino. */}
-      <section className="px-4 pb-28 md:pb-40">
-        <div className="mx-auto max-w-5xl">
+      <section className="px-4 md:px-8 pb-28 md:pb-40">
+        <div className="mx-auto max-w-7xl">
           <TituloSeccion
             antetitulo="Nuestro casino en video"
             titulo="Conoce Centro Club Mirage"
@@ -210,8 +231,8 @@ export default function InicioPage() {
       </section>
 
       {/* Agenda -- cierra la vista. */}
-      <section className="px-4 pb-28 md:pb-40">
-        <div className="mx-auto max-w-5xl">
+      <section className="px-4 md:px-8 pb-28 md:pb-40">
+        <div className="mx-auto max-w-7xl">
           <TituloSeccion antetitulo="Agenda" titulo="Eventos Próximos" />
           <EventosProximos />
         </div>
