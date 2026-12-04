@@ -289,6 +289,21 @@ export interface DashboardResult {
   semanal: { dia: string; giros: number; canjes: number }[];
   porSede: { sede: string; canjes: number; valor: number }[];
   clientesRegistrados: number;
+  // Vista ampliada. Opcionales: una API sin actualizar no los manda y el
+  // dashboard lo avisa en vez de romperse.
+  totales?: {
+    clientes: number;
+    conBono: number;
+    reclamados: number;
+    porReclamar: number;
+    vencidos: number;
+    dineroEntregado: number;
+    demoraMedianaMin: number | null;
+  };
+  ultimos30?: { registros: number; giros: number; canjes: number };
+  diario?: { fecha: string; etiqueta: string; registros: number; giros: number; canjes: number }[];
+  horas?: { hora: number; canjes: number }[];
+  porSedeTotal?: { sede: string; canjes: number; valor: number; pendientes: number }[];
 }
 
 export function adminFetchDashboard() {
@@ -307,11 +322,15 @@ export interface AdminCliente {
   ciudad: string;
   email: string;
   createdAt: string;
+  /** Casilla opcional "Quiero recibir novedades". Opcional: una API sin
+   *  actualizar no lo manda. */
+  aceptaNovedades?: boolean;
   bono: {
     codigo: string;
     estado: "pendiente" | "reclamado";
     creadoEn: string;
     canjeadoEn: string | null;
+    vigenciaHasta?: string;
     sedeAsignada: string;
     sede: string | null;
     premio: { nombre: string; monto: number };

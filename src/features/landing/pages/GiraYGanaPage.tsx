@@ -103,7 +103,7 @@ export default function GiraYGanaPage() {
           reacciona a clics; es la misma pieza real, solo que en modo
           "aparador". La que de verdad gira y entrega el bono vive en
           "/jugar", detras del boton "Gira y Gana". */}
-      <section className="relative overflow-hidden px-4 pb-24 pt-10">
+      <section className="relative overflow-hidden px-4 pb-24 pt-4 md:pt-6">
         <div className="absolute inset-0 pointer-events-none">
           <div
             className="absolute inset-0"
@@ -120,7 +120,7 @@ export default function GiraYGanaPage() {
             clara de la imagen (se veia como montado en un panel propio). Aqui
             adentro queda cubierto por el mismo degradado que ya oscurece el
             resto del hero, sin tocar ni la imagen de fondo ni su velo. */}
-        <div className="relative z-10 mx-auto mb-8 max-w-6xl">
+        <div className="relative z-10 mx-auto mb-4 max-w-6xl md:mb-6">
           <VolverInicio />
         </div>
 

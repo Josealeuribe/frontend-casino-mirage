@@ -439,3 +439,424 @@ html {
   accent-color: #D4A827;
   cursor: pointer;
 }
+
+/* ── FAQ: tarjetas de pregunta ─────────────────────────────── */
+.faq-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: linear-gradient(160deg, rgba(30, 20, 73, 0.72) 0%, rgba(17, 12, 42, 0.78) 100%);
+  border: 1px solid rgba(139, 92, 232, 0.16);
+  box-shadow: 0 10px 30px -18px rgba(4, 3, 16, 0.9);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.faq-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #F3D774, #D4A827 60%, #B8891A);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.faq-item:hover {
+  border-color: rgba(212, 168, 39, 0.3);
+}
+.faq-item[data-abierta] {
+  background: linear-gradient(160deg, rgba(40, 27, 92, 0.85) 0%, rgba(20, 14, 48, 0.9) 100%);
+  border-color: rgba(212, 168, 39, 0.45);
+  box-shadow: 0 18px 40px -20px rgba(212, 168, 39, 0.35), 0 10px 30px -18px rgba(4, 3, 16, 0.9);
+}
+.faq-item[data-abierta]::before {
+  opacity: 1;
+}
+.faq-item button:focus-visible {
+  outline: 2px solid #ECC84C;
+  outline-offset: -2px;
+  border-radius: 1.1rem;
+}
+.faq-icono {
+  color: #C9B6F7;
+  background: rgba(139, 92, 232, 0.14);
+  border: 1px solid rgba(139, 92, 232, 0.25);
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+.faq-item:hover .faq-icono,
+.faq-item[data-abierta] .faq-icono {
+  color: #2A1700;
+  background: linear-gradient(135deg, #F3D774 0%, #D4A827 60%, #B8891A 100%);
+  border-color: transparent;
+}
+.faq-pregunta {
+  color: #EDE8FC;
+  letter-spacing: -0.005em;
+  transition: color 0.3s ease;
+}
+.faq-item[data-abierta] .faq-pregunta {
+  color: #fff;
+}
+.faq-flecha {
+  color: #ECC84C;
+  background: rgba(212, 168, 39, 0.1);
+  border: 1px solid rgba(212, 168, 39, 0.3);
+}
+.faq-item[data-abierta] .faq-flecha {
+  background: rgba(212, 168, 39, 0.2);
+}
+.faq-separador {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 168, 39, 0.45), rgba(139, 92, 232, 0.15) 60%, transparent);
+}
+
+/* ── Paneles internos: sidebar y topbar ───────────────────── */
+.panel-sidebar {
+  background:
+    radial-gradient(120% 40% at 50% 0%, rgba(212, 168, 39, 0.08), transparent 70%),
+    linear-gradient(180deg, #0F0B2A 0%, #0A0820 100%);
+  border-right: 1px solid rgba(212, 168, 39, 0.14);
+}
+.panel-nav-item {
+  color: rgba(237, 232, 252, 0.55);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.panel-nav-item:hover:not([data-activo]) {
+  color: rgba(237, 232, 252, 0.9);
+  background: rgba(255, 255, 255, 0.04);
+}
+.panel-nav-item[data-activo] {
+  color: #fff;
+}
+.panel-nav-item:focus-visible {
+  outline: 2px solid #ECC84C;
+  outline-offset: 1px;
+}
+.panel-nav-fondo {
+  background: linear-gradient(90deg, rgba(212, 168, 39, 0.16) 0%, rgba(212, 168, 39, 0.04) 100%);
+  border: 1px solid rgba(212, 168, 39, 0.35);
+  box-shadow: inset 3px 0 0 #D4A827, 0 8px 24px -14px rgba(212, 168, 39, 0.6);
+}
+.panel-nav-icono {
+  color: rgba(237, 232, 252, 0.5);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.panel-nav-item:hover .panel-nav-icono {
+  color: #ECC84C;
+}
+.panel-nav-item[data-activo] .panel-nav-icono {
+  color: #2A1700;
+  background: linear-gradient(135deg, #F3D774 0%, #D4A827 60%, #B8891A 100%);
+  border-color: transparent;
+}
+.panel-salir {
+  color: rgba(237, 232, 252, 0.5);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.panel-salir:hover {
+  color: #FCA5A5;
+  background: rgba(239, 68, 68, 0.08);
+}
+.panel-topbar {
+  background: rgba(12, 9, 36, 0.85);
+  border-bottom: 1px solid rgba(212, 168, 39, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+/* ── Panel admin: Vista general ───────────────────────────── */
+.admin-hero {
+  min-height: 300px;
+  border: 1px solid rgba(212, 168, 39, 0.3);
+  box-shadow: 0 30px 70px -40px rgba(212, 168, 39, 0.45);
+}
+.admin-hero-velo {
+  background:
+    linear-gradient(90deg, rgba(8, 7, 24, 0.96) 0%, rgba(8, 7, 24, 0.85) 45%, rgba(8, 7, 24, 0.45) 100%),
+    linear-gradient(0deg, rgba(8, 7, 24, 0.7), transparent 50%);
+}
+.admin-hero-dato {
+  background: rgba(14, 11, 40, 0.65);
+  border: 1px solid rgba(212, 168, 39, 0.25);
+  backdrop-filter: blur(6px);
+}
+.admin-card {
+  background: linear-gradient(165deg, rgba(22, 16, 54, 0.9) 0%, rgba(12, 9, 32, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 20px 50px -35px rgba(0, 0, 0, 0.9);
+}
+.admin-subpanel {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.admin-icono-dorado {
+  color: #ECC84C;
+  background: rgba(212, 168, 39, 0.12);
+  border: 1px solid rgba(212, 168, 39, 0.3);
+}
+.admin-stat {
+  background:
+    radial-gradient(110% 90% at 100% 0%, rgb(var(--acento) / 0.2), transparent 60%),
+    linear-gradient(165deg, rgba(22, 16, 54, 0.9) 0%, rgba(12, 9, 32, 0.95) 100%);
+  border: 1px solid rgb(var(--acento) / 0.25);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.admin-stat::after {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(var(--acento) / 0.9), transparent);
+}
+.admin-stat:hover {
+  border-color: rgb(var(--acento) / 0.5);
+  box-shadow: 0 18px 40px -22px rgb(var(--acento) / 0.55);
+}
+.admin-stat-icono {
+  color: rgb(var(--acento));
+  background: rgb(var(--acento) / 0.14);
+  border: 1px solid rgb(var(--acento) / 0.4);
+}
+
+/* ── Panel admin: Dashboard ───────────────────────────────── */
+.admin-encabezado {
+  background:
+    radial-gradient(70% 140% at 0% 0%, rgba(212, 168, 39, 0.16), transparent 60%),
+    linear-gradient(165deg, rgba(26, 19, 60, 0.95) 0%, rgba(12, 9, 32, 0.95) 100%);
+  border: 1px solid rgba(212, 168, 39, 0.3);
+}
+.admin-pastilla {
+  color: rgba(237, 232, 252, 0.8);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.admin-pastilla:hover,
+.admin-pastilla[aria-pressed="true"] {
+  color: #ECC84C;
+  border-color: rgba(212, 168, 39, 0.45);
+  background: rgba(212, 168, 39, 0.08);
+}
+.admin-tooltip {
+  background: rgba(10, 8, 28, 0.96);
+  border: 1px solid rgba(212, 168, 39, 0.35);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.9);
+}
+.admin-tabla-caja {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.015);
+}
+.admin-tabla {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.admin-tabla th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.7rem 1rem;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  color: #D4A827;
+  background: #15103A;
+  border-bottom: 1px solid rgba(212, 168, 39, 0.25);
+}
+.admin-tabla td {
+  padding: 0.7rem 1rem;
+  white-space: nowrap;
+  color: rgba(237, 232, 252, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.admin-tabla tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.018);
+}
+.admin-tabla tbody tr:hover td {
+  background: rgba(212, 168, 39, 0.06);
+}
+.admin-tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── Panel admin: Clientes ────────────────────────────────── */
+.admin-stat-activa {
+  border-color: rgb(var(--acento) / 0.85);
+  box-shadow: 0 0 0 1px rgb(var(--acento) / 0.5), 0 18px 40px -22px rgb(var(--acento) / 0.7);
+}
+button.admin-stat:focus-visible {
+  outline: 2px solid #ECC84C;
+  outline-offset: 2px;
+}
+.admin-filtro {
+  background: rgba(8, 7, 24, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.admin-filtro:focus-within {
+  border-color: rgba(212, 168, 39, 0.55);
+  box-shadow: 0 0 0 3px rgba(212, 168, 39, 0.12);
+}
+.admin-filtro select option {
+  background: #15103A;
+  color: #EDE8FC;
+}
+.admin-chip {
+  color: rgba(237, 232, 252, 0.75);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+.admin-chip:hover {
+  border-color: rgba(212, 168, 39, 0.4);
+  color: #fff;
+}
+.admin-chip-n {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(237, 232, 252, 0.8);
+}
+.admin-chip[aria-pressed="true"] {
+  color: #2A1700;
+  background: linear-gradient(135deg, #F3D774 0%, #D4A827 60%, #B8891A 100%);
+  border-color: transparent;
+  box-shadow: 0 8px 20px -10px rgba(212, 168, 39, 0.8);
+}
+.admin-chip[aria-pressed="true"] .admin-chip-n {
+  background: rgba(42, 23, 0, 0.18);
+  color: #2A1700;
+}
+.admin-cliente {
+  background: linear-gradient(165deg, rgba(22, 16, 54, 0.9) 0%, rgba(12, 9, 32, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.admin-cliente:hover {
+  border-color: rgba(212, 168, 39, 0.3);
+}
+.admin-cliente[data-abierta] {
+  border-color: rgba(212, 168, 39, 0.45);
+  box-shadow: 0 20px 45px -28px rgba(212, 168, 39, 0.5);
+}
+.admin-cliente > button:focus-visible {
+  outline: 2px solid #ECC84C;
+  outline-offset: -2px;
+  border-radius: 1rem;
+}
+
+/* ── Panel admin: paginador ───────────────────────────────── */
+.admin-pagina {
+  color: rgba(237, 232, 252, 0.75);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 168, 39, 0.2);
+  transition: all 0.2s ease;
+}
+.admin-pagina:hover:not(:disabled):not([aria-current]) {
+  color: #ECC84C;
+  border-color: rgba(212, 168, 39, 0.5);
+}
+.admin-pagina[aria-current="page"] {
+  color: #2A1700;
+  background: linear-gradient(135deg, #F3D774 0%, #D4A827 60%, #B8891A 100%);
+  border-color: transparent;
+  box-shadow: 0 6px 16px -8px rgba(212, 168, 39, 0.8);
+}
+.admin-pagina:disabled {
+  color: rgba(237, 232, 252, 0.2);
+  cursor: not-allowed;
+}
+
+/* ── Panel admin: Vigencias ───────────────────────────────── */
+.admin-premio {
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgb(var(--acento) / 0.12), transparent 60%),
+    linear-gradient(165deg, rgba(24, 17, 58, 0.95) 0%, rgba(12, 9, 32, 0.97) 100%);
+  border: 1px solid rgba(212, 168, 39, 0.22);
+  box-shadow: 0 24px 50px -34px rgba(0, 0, 0, 0.95);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.admin-premio:hover {
+  border-color: rgba(212, 168, 39, 0.45);
+  box-shadow: 0 24px 50px -30px rgba(212, 168, 39, 0.35);
+}
+/* Corte perforado del boleto: linea punteada con dos muescas en los bordes. */
+.admin-premio-corte {
+  position: relative;
+  height: 0;
+  margin: 0 1.25rem;
+  border-top: 2px dashed rgba(212, 168, 39, 0.28);
+}
+.admin-premio-corte::before,
+.admin-premio-corte::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #080718;
+  border: 1px solid rgba(212, 168, 39, 0.22);
+}
+.admin-premio-corte::before {
+  left: calc(-1.25rem - 11px);
+}
+.admin-premio-corte::after {
+  right: calc(-1.25rem - 11px);
+}
+.admin-modal {
+  background: linear-gradient(170deg, #1C1347 0%, #120D2E 55%, #0B0920 100%);
+  border: 1px solid rgba(212, 168, 39, 0.35);
+  box-shadow: 0 40px 100px rgba(4, 3, 16, 0.9);
+}
+
+/* ── Panel admin: tablas con filas desplegables (escritorio) ─ */
+.admin-tabla-lista {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.admin-tabla-lista th {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  color: #D4A827;
+  background: rgba(21, 16, 58, 0.9);
+  border-bottom: 1px solid rgba(212, 168, 39, 0.25);
+}
+.admin-tabla-lista td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+  color: rgba(237, 232, 252, 0.75);
+}
+.admin-fila td {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.2s ease;
+}
+.admin-tabla-lista tbody .admin-fila:first-child td {
+  border-top: none;
+}
+.admin-fila:hover td {
+  background: rgba(212, 168, 39, 0.05);
+}
+.admin-fila[data-abierta] td {
+  background: rgba(212, 168, 39, 0.07);
+}
+.admin-fila[data-abierta] td:first-child {
+  box-shadow: inset 3px 0 0 #D4A827;
+}
+.admin-fila-detalle td {
+  background: rgba(212, 168, 39, 0.035);
+}
+.admin-bono-ticket {
+  background:
+    radial-gradient(80% 100% at 0% 50%, rgba(236, 200, 76, 0.14), transparent 60%),
+    rgba(8, 7, 24, 0.55);
+  border: 1px solid rgba(212, 168, 39, 0.35);
+}

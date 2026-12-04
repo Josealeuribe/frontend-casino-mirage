@@ -30,9 +30,9 @@ export default function LegalPage({ antetitulo, titulo, actualizado, children }:
     );
   }
   return (
-    <section className="px-4 py-20 md:py-28">
+    <section className="px-4 pt-4 pb-20 md:pt-6 md:pb-28">
       <div className="mx-auto max-w-3xl">
-        <div className="mb-10">
+        <div className="mb-6">
           <VolverInicio />
         </div>
 

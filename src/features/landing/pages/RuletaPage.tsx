@@ -161,7 +161,7 @@ export default function RuletaPage() {
 
   return (
     <>
-      <section className="relative flex flex-col items-center justify-center overflow-hidden pt-6 pb-16">
+      <section className="relative flex flex-col items-center justify-center overflow-hidden pt-3 pb-16 md:pt-4">
         {/* Solo los halos de color. La foto de fondo la pone LandingLayout. */}
         <div className="absolute inset-0 pointer-events-none">
           <div

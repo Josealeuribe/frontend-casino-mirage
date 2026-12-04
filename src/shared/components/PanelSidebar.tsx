@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router";
-import { LogOut } from "lucide-react";
+import { motion } from "motion/react";
+import { PiSignOutBold, PiXBold } from "react-icons/pi";
 import { useAuth } from "@/features/auth/AuthContext";
 import logoMirage from "@/imports/fichardo-mirage/logo-mirage-navidad-web.png";
 
@@ -23,15 +24,16 @@ interface PanelSidebarProps {
 }
 
 /** Sidebar compartido por los tres paneles internos (admin, cajero,
- *  cliente) -- antes era el mismo bloque de ~90 líneas repetido tal cual en
- *  cada uno de los tres `components/Sidebar.tsx`, con solo la lista de
- *  módulos y la etiqueta de rol cambiando. Se consolida aquí para no
- *  arreglar el mismo bug de responsividad en tres lugares distintos.
+ *  cliente): solo cambian la lista de módulos y la etiqueta de rol.
  *
- *  En escritorio (`md:` en adelante) es una columna fija de 224px, igual
- *  que antes. Por debajo de `md` se convierte en un panel que entra desde
- *  la izquierda -- oculto por defecto, cada Layout lo abre con un botón de
- *  hamburguesa en su topbar y lo pasa por `mobileOpen`. */
+ *  En escritorio (`md:` en adelante) es una columna fija de 256px. Por
+ *  debajo de `md` es un panel que entra desde la izquierda, oculto por
+ *  defecto: cada Layout lo abre con la hamburguesa de su topbar y lo pasa
+ *  por `mobileOpen`.
+ *
+ *  El fondo dorado del módulo activo es un solo elemento con `layoutId`:
+ *  Motion lo desliza de una opción a otra en vez de apagar una y encender
+ *  la siguiente. */
 export default function PanelSidebar({ modules, active, onSelect, roleLabel, mobileOpen, onCloseMobile }: PanelSidebarProps) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -41,102 +43,109 @@ export default function PanelSidebar({ modules, active, onSelect, roleLabel, mob
     onCloseMobile();
   };
 
+  const nombre = user?.name ?? roleLabel;
+
   return (
     <>
-      {/* Fondo oscuro detrás del panel -- solo en móvil, y solo mientras
-          está abierto. Tocarlo cierra el panel, igual que tocar afuera de
-          cualquier drawer. */}
+      {/* Velo detrás del panel: solo en móvil y mientras está abierto.
+          Tocarlo cierra el panel. */}
       {mobileOpen && (
         <div
           className="fixed inset-0 z-40 md:hidden"
-          style={{ background: "rgba(4,3,14,0.6)" }}
+          style={{ background: "rgba(4,3,14,0.7)", backdropFilter: "blur(3px)" }}
           onClick={onCloseMobile}
           aria-hidden="true"
         />
       )}
 
       <aside
-        className={`flex flex-col h-screen flex-shrink-0 fixed md:sticky top-0 left-0 z-50 md:z-auto transition-transform duration-200 ease-out ${
+        className={`panel-sidebar fixed left-0 top-0 z-50 flex h-screen w-64 flex-shrink-0 flex-col transition-transform duration-300 ease-out md:sticky md:z-auto md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
-        } md:translate-x-0`}
-        style={{
-          width: 224,
-          background: "#0C0924",
-          borderRight: "1px solid rgba(107,50,214,0.14)",
-        }}
+        }`}
       >
-        {/* Logo */}
-        <div
-          className="flex items-center justify-center py-5 px-4"
-          style={{ borderBottom: "1px solid rgba(107,50,214,0.1)" }}
-        >
-          <img src={logoMirage} alt="Centro Club Mirage" className="h-11 w-auto object-contain" />
+        {/* Logo + rol */}
+        <div className="relative flex flex-col items-center gap-2 px-5 pb-5 pt-6" style={{ borderBottom: "1px solid rgba(212,168,39,0.12)" }}>
+          <button
+            onClick={onCloseMobile}
+            aria-label="Cerrar menú"
+            className="absolute right-3 top-3 rounded-lg p-1.5 transition-colors hover:bg-white/10 md:hidden"
+            style={{ color: "rgba(237,232,252,0.6)" }}
+          >
+            <PiXBold size={15} />
+          </button>
+          <img src={logoMirage} alt="Centro Club Mirage" className="h-14 w-auto object-contain" />
+          <span className="text-[10px] font-black uppercase tracking-[0.32em]" style={{ color: "#D4A827" }}>
+            {roleLabel === "Administrador" ? "Administración" : roleLabel}
+          </span>
         </div>
 
-        {/* Module nav */}
-        <nav className="flex-1 overflow-y-auto py-3 px-2.5 space-y-0.5">
-          {modules.map((mod) => {
-            const isActive = active === mod.id;
-            return (
-              <button
-                key={mod.id}
-                onClick={() => seleccionar(mod.id)}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all duration-150"
-                style={{
-                  background: isActive
-                    ? "linear-gradient(90deg, rgba(107,50,214,0.2) 0%, rgba(26,94,216,0.12) 100%)"
-                    : "transparent",
-                  color: isActive ? "#C4B5FD" : "rgba(237,232,252,0.45)",
-                  border: isActive ? "1px solid rgba(107,50,214,0.28)" : "1px solid transparent",
-                }}
-                onMouseEnter={(e) => {
-                  if (!isActive) {
-                    e.currentTarget.style.color = "rgba(237,232,252,0.8)";
-                    e.currentTarget.style.background = "rgba(107,50,214,0.07)";
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (!isActive) {
-                    e.currentTarget.style.color = "rgba(237,232,252,0.45)";
-                    e.currentTarget.style.background = "transparent";
-                  }
-                }}
-              >
-                <span style={{ color: isActive ? "#8B5CE8" : "rgba(237,232,252,0.3)", flexShrink: 0 }}>
-                  {mod.icon}
-                </span>
-                <span className="truncate text-xs">{mod.label}</span>
-                {isActive && (
-                  <span className="ml-auto w-1 h-1 rounded-full flex-shrink-0" style={{ background: "#8B5CE8" }} />
-                )}
-              </button>
-            );
-          })}
+        {/* Menú */}
+        <nav className="flex-1 overflow-y-auto px-3 py-5">
+          <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.28em]" style={{ color: "rgba(237,232,252,0.3)" }}>
+            Menú principal
+          </p>
+          <ul className="space-y-1">
+            {modules.map((mod) => {
+              const activo = active === mod.id;
+              return (
+                <li key={mod.id}>
+                  <button
+                    onClick={() => seleccionar(mod.id)}
+                    className="panel-nav-item relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left"
+                    data-activo={activo || undefined}
+                    aria-current={activo ? "page" : undefined}
+                  >
+                    {activo && (
+                      <motion.span
+                        layoutId="panel-nav-activo"
+                        className="panel-nav-fondo absolute inset-0 rounded-xl"
+                        transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                      />
+                    )}
+                    <span className="panel-nav-icono relative flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg">
+                      {mod.icon}
+                    </span>
+                    <span className="relative truncate text-[13.5px] font-semibold">{mod.label}</span>
+                    {activo && (
+                      <span
+                        className="relative ml-auto h-1.5 w-1.5 flex-shrink-0 rounded-full"
+                        style={{ background: "#ECC84C", boxShadow: "0 0 8px rgba(236,200,76,0.9)" }}
+                      />
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
 
-        {/* User + logout */}
-        <div className="p-3" style={{ borderTop: "1px solid rgba(107,50,214,0.1)" }}>
-          <div className="flex items-center gap-2.5 px-3 py-2 mb-1 rounded-xl" style={{ background: "rgba(107,50,214,0.06)" }}>
+        {/* Usuario + salir */}
+        <div className="space-y-1.5 p-3" style={{ borderTop: "1px solid rgba(212,168,39,0.12)" }}>
+          <div
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5"
+            style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(212,168,39,0.14)" }}
+          >
             <div
-              className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
-              style={{ background: "linear-gradient(135deg,#6B32D6,#1A5ED8)", color: "#fff" }}
+              className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-sm font-black"
+              style={{ background: "linear-gradient(135deg, #F3D774 0%, #D4A827 60%, #B8891A 100%)", color: "#2A1700" }}
             >
-              {user?.name?.[0] ?? roleLabel[0]}
+              {nombre[0]?.toUpperCase()}
             </div>
-            <div className="overflow-hidden">
-              <p className="text-xs font-medium truncate" style={{ color: "rgba(237,232,252,0.8)" }}>{user?.name ?? roleLabel}</p>
-              <p className="text-xs truncate" style={{ color: "rgba(237,232,252,0.3)" }}>{roleLabel}</p>
+            <div className="min-w-0">
+              <p className="text-[9.5px] font-bold uppercase tracking-[0.2em]" style={{ color: "rgba(237,232,252,0.35)" }}>
+                Conectado como
+              </p>
+              <p className="truncate text-[13px] font-bold text-white">{nombre}</p>
             </div>
           </div>
           <button
             onClick={() => { logout(); navigate("/"); }}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-all duration-150"
-            style={{ color: "rgba(237,232,252,0.35)" }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = "rgba(237,232,252,0.65)"; e.currentTarget.style.background = "rgba(239,68,68,0.06)"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = "rgba(237,232,252,0.35)"; e.currentTarget.style.background = "transparent"; }}
+            className="panel-salir flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold"
           >
-            <LogOut size={15} strokeWidth={1.4} />
-            Cerrar Sesión
+            <span className="flex h-9 w-9 items-center justify-center">
+              <PiSignOutBold size={17} />
+            </span>
+            Cerrar sesión
           </button>
         </div>
       </aside>

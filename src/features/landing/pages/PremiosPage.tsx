@@ -11,15 +11,15 @@ import VolverInicio from "@/shared/components/VolverInicio";
 export default function PremiosPage() {
   return (
     <>
-      <div className="px-4 pt-10">
+      <div className="px-4 pt-4 md:px-8 md:pt-6">
         <div className="mx-auto max-w-6xl">
           <VolverInicio />
         </div>
       </div>
 
-      <PrizesSection />
+      <PrizesSection arriba />
 
-      <div className="px-4 pb-28 text-center md:pb-40">
+      <div className="px-4 pb-20 text-center md:pb-28">
         <VolverInicio variante="boton" />
       </div>
     </>

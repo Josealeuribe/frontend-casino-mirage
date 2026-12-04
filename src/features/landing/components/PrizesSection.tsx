@@ -227,11 +227,12 @@ export function ListaBoletos({ compacto = false }: { compacto?: boolean }) {
   );
 }
 
-export default function PrizesSection() {
+/** `arriba`: la seccion abre su propia ruta, pegada al navbar; sin el, va embebida a mitad de una vista y conserva su aire arriba y abajo. */
+export default function PrizesSection({ arriba = false }: { arriba?: boolean }) {
   return (
-    <section id="premios" className="px-4 py-28 md:px-8">
+    <section id="premios" className={`px-4 md:px-8 ${arriba ? "pt-4 pb-20 md:pt-6 md:pb-28" : "py-28"}`}>
       <div className="mx-auto max-w-7xl">
-        <div className="mb-14 text-center">
+        <div className={`text-center ${arriba ? "mb-10" : "mb-14"}`}>
           <span
             className="mb-4 inline-block rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-[0.22em]"
             style={{ color: "#D4A827", background: "rgba(212,168,39,0.1)", border: "1px solid rgba(212,168,39,0.22)" }}

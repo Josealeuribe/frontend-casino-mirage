@@ -794,7 +794,7 @@ export function RegistroFormulario({
       {enModal ? (
         contenido
       ) : (
-        <section className="px-4 py-12 md:py-16">
+        <section className="px-4 pt-4 pb-12 md:pt-6 md:pb-16">
           <div className="mx-auto mb-6 max-w-5xl">
             <VolverInicio />
           </div>

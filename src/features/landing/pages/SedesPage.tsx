@@ -4,13 +4,13 @@ import { SEDES } from "@/shared/data/sedes";
 
 export default function SedesPage() {
   return (
-    <section className="px-4 py-24">
+    <section className="px-4 pt-4 pb-20 md:px-8 md:pt-6 md:pb-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10">
+        <div className="mb-6">
           <VolverInicio />
         </div>
 
-        <div className="mb-12 text-center">
+        <div className="mb-10 text-center">
           <span
             className="mb-4 inline-block rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-[0.22em]"
             style={{

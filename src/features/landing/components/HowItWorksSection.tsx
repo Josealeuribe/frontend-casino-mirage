@@ -58,15 +58,16 @@ const entrada = {
   }),
 };
 
-export default function HowItWorksSection() {
+/** `arriba`: la seccion abre su propia ruta, pegada al navbar; sin el, va embebida a mitad de una vista y conserva su aire arriba y abajo. */
+export default function HowItWorksSection({ arriba = false }: { arriba?: boolean }) {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="como-funciona" className="relative overflow-hidden px-4 py-28 md:px-8">
+      <section id="como-funciona" className={`relative overflow-hidden px-4 md:px-8 ${arriba ? "pt-4 pb-20 md:pt-6 md:pb-28" : "py-28"}`}>
         {/* Sin fondo propio a proposito: el fondo lo pone LandingLayout, para
             que se lea plano y continuo de arriba abajo. */}
         <div className="relative z-10 mx-auto max-w-7xl">
           <motion.div
-            className="mb-14 text-center md:mb-16"
+            className={`text-center ${arriba ? "mb-10 md:mb-12" : "mb-14 md:mb-16"}`}
             initial="oculto"
             whileInView="visible"
             viewport={{ once: true, amount: 0.6 }}

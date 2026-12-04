@@ -97,7 +97,7 @@ export default function InicioPage() {
           (lo que de verdad vende la vista) quedaban fuera del viewport
           inicial -- habia que bajar para verlos. Achicando el aire de arriba
           y de abajo, y los margenes entre lineas, ambos entran de una vez. */}
-      <section className="px-6 pt-8 pb-6 text-center md:pt-12 md:pb-8">
+      <section className="px-6 pt-4 pb-6 text-center md:pt-6 md:pb-8">
         <div className="mx-auto max-w-2xl">
           <p
             className="text-xs font-semibold uppercase tracking-[0.3em]"

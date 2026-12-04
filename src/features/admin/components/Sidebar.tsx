@@ -1,13 +1,13 @@
 import {
-  LayoutGrid,
-  BarChart3,
-  Users,
-  ClipboardList,
-  Clock,
-  Megaphone,
-  UserCog,
-  UserCircle,
-} from "lucide-react";
+  PiSquaresFourDuotone,
+  PiChartBarDuotone,
+  PiUsersThreeDuotone,
+  PiClipboardTextDuotone,
+  PiHourglassHighDuotone,
+  PiMegaphoneDuotone,
+  PiIdentificationBadgeDuotone,
+  PiUserCircleDuotone,
+} from "react-icons/pi";
 import PanelSidebar, { type ModuloDef } from "@/shared/components/PanelSidebar";
 
 export type ModuleDef = ModuloDef;
@@ -16,42 +16,42 @@ export const MODULES: ModuleDef[] = [
   {
     id: "vista-general",
     label: "Vista General",
-    icon: <LayoutGrid size={17} />,
+    icon: <PiSquaresFourDuotone size={20} />,
   },
   {
     id: "dashboard",
     label: "Dashboard",
-    icon: <BarChart3 size={17} />,
+    icon: <PiChartBarDuotone size={20} />,
   },
   {
     id: "clientes",
     label: "Clientes",
-    icon: <Users size={17} />,
+    icon: <PiUsersThreeDuotone size={20} />,
   },
   {
     id: "auditoria",
     label: "Auditoría de Canjes",
-    icon: <ClipboardList size={17} />,
+    icon: <PiClipboardTextDuotone size={20} />,
   },
   {
     id: "vigencias",
     label: "Vigencias",
-    icon: <Clock size={17} />,
+    icon: <PiHourglassHighDuotone size={20} />,
   },
   {
     id: "campanas",
     label: "Campañas",
-    icon: <Megaphone size={17} />,
+    icon: <PiMegaphoneDuotone size={20} />,
   },
   {
     id: "personal",
     label: "Personal",
-    icon: <UserCog size={17} />,
+    icon: <PiIdentificationBadgeDuotone size={20} />,
   },
   {
     id: "mi-cuenta",
     label: "Mi Cuenta",
-    icon: <UserCircle size={17} />,
+    icon: <PiUserCircleDuotone size={20} />,
   },
 ];
 
