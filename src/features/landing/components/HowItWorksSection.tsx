@@ -10,7 +10,7 @@ import {
 } from "react-icons/pi";
 // Copia "-web" recortada al dibujo y reducida a 387x400 px; el original
 // (fichardo-mirage-navideño.png, 1254x1254) queda intacto en la misma carpeta.
-import fichardoNavideno from "@/imports/fichardo-mirage/fichardo-mirage-navideno-web.png";
+import fichardoNavideno from "@/imports/fichardo-navidad-mirage/fichardo-mirage-navideno-web.png";
 
 /** Pasos de la promocion. Los datos salen de lo que ya publica el sitio
  *  (Preguntas frecuentes y Condiciones): giro gratis sin registro previo,

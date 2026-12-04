@@ -82,6 +82,7 @@ const post = <T,>(path: string, data?: unknown) =>
   request<T>(path, { method: "POST", body: data !== undefined ? JSON.stringify(data) : undefined });
 const patch = <T,>(path: string, data?: unknown) =>
   request<T>(path, { method: "PATCH", body: data !== undefined ? JSON.stringify(data) : undefined });
+const del = <T,>(path: string) => request<T>(path, { method: "DELETE" });
 
 // --- Tipos compartidos -------------------------------------------------
 
@@ -403,8 +404,15 @@ export function adminCrearUsuario(payload: { nombre: string; email: string; rol:
   );
 }
 
-export function adminActualizarUsuario(id: number, payload: { activo: boolean }) {
+export function adminActualizarUsuario(
+  id: number,
+  payload: { nombre?: string; email?: string; rol?: "admin" | "cajero"; sedeClave?: string | null; activo?: boolean },
+) {
   return patch<{ ok: true; usuario: { id: number; activo: boolean } }>(`/admin/usuarios/${id}`, payload);
+}
+
+export function adminEliminarUsuario(id: number) {
+  return del<{ ok: true }>(`/admin/usuarios/${id}`);
 }
 
 export function adminRestablecerPassword(id: number) {
@@ -503,11 +511,24 @@ export interface CajeroHistorialItem {
   canjeadoPor: string | null;
   sede: string | null;
   premio: { nombre: string; monto: number };
-  cliente: { nombres: string; apellidos: string; docNumero: string };
+  cliente: { nombres: string; apellidos: string; docTipo?: string; docNumero: string };
 }
 
 export function cajeroFetchHistorial() {
   return get<{ soloPropios: boolean; canjes: CajeroHistorialItem[] }>("/cajero/historial");
+}
+
+export interface CajeroResumen {
+  misHoy: number;
+  misTotal: number;
+  sedeHoy: number;
+  porRedimirSede: number;
+  porRedimirTotal: number;
+  sedeId: number | null;
+}
+
+export function cajeroFetchResumen() {
+  return get<CajeroResumen>("/cajero/resumen");
 }
 
 export interface VigenciaPremio {

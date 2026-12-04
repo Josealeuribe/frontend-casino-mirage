@@ -127,7 +127,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   };
 
-  const openLogin = () => setIsLoginOpen(true);
+  // Con una sesión ya iniciada no se vuelve a abrir el login: los botones
+  // públicos llevan al panel (ver useAccesoCuenta); esto es el respaldo por
+  // si algún botón llama openLogin directamente.
+  const openLogin = () => {
+    if (user) return;
+    setIsLoginOpen(true);
+  };
   const closeLogin = () => setIsLoginOpen(false);
 
   const [registro, setRegistro] = useState<ContextoRegistro | null>(null);

@@ -3,6 +3,7 @@ import { PiHouseBold, PiListBold } from "react-icons/pi";
 import { useNavigate } from "react-router";
 import { useAuth } from "@/features/auth/AuthContext";
 import { useTituloVista } from "@/shared/hooks/useTituloVista";
+import { useModuloUrl } from "@/shared/hooks/useModuloUrl";
 import CambiarPasswordObligatorioModal from "@/shared/components/CambiarPasswordObligatorioModal";
 import Sidebar, { MODULES } from "./components/Sidebar";
 import VistaGeneral from "./modules/VistaGeneral";
@@ -37,7 +38,7 @@ const fechaHoy = () => new Date().toLocaleDateString("es-CO", {
 export default function AdminLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [activeModule, setActiveModule] = useState("vista-general");
+  const [activeModule, setActiveModule] = useModuloUrl(MODULES.map((m) => m.id), "vista-general");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useTituloVista("Panel admin");

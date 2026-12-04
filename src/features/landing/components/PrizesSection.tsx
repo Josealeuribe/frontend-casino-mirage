@@ -5,7 +5,7 @@ import { PRIZES, type Prize } from "../data/prizes";
 import { SEDES } from "@/shared/data/sedes";
 // Copia "-web" recortada al dibujo y reducida a 390x380 px; el original
 // (1254x1254) queda intacto en la misma carpeta.
-import fichardoBilletes from "@/imports/fichardo-mirage/fichardo-billetes-mano-web.png";
+import fichardoBilletes from "@/imports/fichardo-navidad-mirage/fichardo-billetes-mano-web.png";
 
 const formatoPesos = (n: number) => `$${n.toLocaleString("es-CO")}`;
 

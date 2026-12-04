@@ -17,9 +17,9 @@ import { SEDES } from "@/shared/data/sedes";
 // La foto "-2" no llego (el nombre salta de 1 a 3 y 4), asi que foto02 usa
 // la 4 -- son tres fotos reales distintas, solo que numeradas 1/3/4 en vez
 // de 1/2/3.
-import foto01 from "@/imports/imagen-casino-arauca-1-web.jpg";
-import foto02 from "@/imports/imagen-casino-arauca-4-web.jpg";
-import foto03 from "@/imports/imagen-casino-arauca-3-web.jpg";
+import foto01 from "@/imports/img-casino/imagen-casino-arauca-1-web.jpg";
+import foto02 from "@/imports/img-casino/imagen-casino-arauca-4-web.jpg";
+import foto03 from "@/imports/img-casino/imagen-casino-arauca-3-web.jpg";
 // Fotos de las tarjetas de Accesos rapidos. Mismo criterio que las del
 // carrusel: las "-web" son copias a 800px de ancho (60-110 KB) de los
 // originales (1,4-3,7 MB), que quedan intactos en la misma carpeta.

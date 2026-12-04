@@ -7,7 +7,7 @@ import RegistroModal from "@/features/registration/RegistroModal";
 import { useAuth } from "@/features/auth/AuthContext";
 import { useTituloVista } from "@/shared/hooks/useTituloVista";
 import { NAV_LINKS } from "./navigation";
-import fondoArauca from "@/imports/tragamonedas-modal.avif";
+import fondoArauca from "@/imports/img-casino/tragamonedas-modal.avif";
 
 /** Marco comun de todas las vistas publicas: fondo, navbar y footer. Lo que
  *  cambia entre una opcion del navbar y otra es solo el <Outlet>. */

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { motion } from "motion/react";
 import { PiSignOutBold, PiXBold } from "react-icons/pi";
 import { useAuth } from "@/features/auth/AuthContext";
-import logoMirage from "@/imports/fichardo-mirage/logo-mirage-navidad-web.png";
+import logoMirage from "@/imports/fichardo-navidad-mirage/logo-mirage-navidad-web.png";
 
 export interface ModuloDef {
   id: string;

@@ -28,7 +28,7 @@ import { AdminCargando, AdminError } from "../AdminStates";
 import { descargarExcel, type ColumnaExcel } from "../excelExport";
 import Paginador, { REGISTROS_POR_PAGINA } from "../Paginador";
 import { CASCADA, Conteo, Dato, ENTRADA, Selector, pesos } from "../ui";
-import fichardoBilletes from "@/imports/fichardo-mirage/fichardo-mirage-billetes-web.png";
+import fichardoBilletes from "@/imports/fichardo-navidad-mirage/fichardo-mirage-billetes-web.png";
 
 const TZ = "America/Bogota";
 

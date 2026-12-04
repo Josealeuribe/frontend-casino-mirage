@@ -860,3 +860,166 @@ button.admin-stat:focus-visible {
     rgba(8, 7, 24, 0.55);
   border: 1px solid rgba(212, 168, 39, 0.35);
 }
+
+/* ── Panel admin: Campañas ────────────────────────────────── */
+.admin-campana-banner {
+  min-height: 260px;
+  background:
+    radial-gradient(60% 90% at 85% 50%, rgba(236, 200, 76, 0.22), transparent 65%),
+    radial-gradient(50% 80% at 0% 0%, rgba(139, 92, 232, 0.25), transparent 60%),
+    linear-gradient(150deg, #1E1449 0%, #120D2E 55%, #0B0920 100%);
+  border: 1px solid rgba(212, 168, 39, 0.32);
+  box-shadow: 0 30px 70px -40px rgba(212, 168, 39, 0.45);
+}
+.admin-campana {
+  background:
+    radial-gradient(80% 50% at 0% 0%, color-mix(in srgb, var(--color) 16%, transparent), transparent 65%),
+    linear-gradient(165deg, rgba(24, 17, 58, 0.95) 0%, rgba(12, 9, 32, 0.97) 100%);
+  border: 1px solid color-mix(in srgb, var(--color) 30%, transparent);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.admin-campana::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color), transparent);
+}
+.admin-campana:hover {
+  border-color: color-mix(in srgb, var(--color) 60%, transparent);
+  box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--color) 55%, transparent);
+}
+
+/* ── Panel admin: Personal ────────────────────────────────── */
+.admin-switch-pista {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.admin-switch[aria-checked="true"] .admin-switch-pista {
+  background: linear-gradient(135deg, #34D399, #059669);
+  border-color: transparent;
+}
+.admin-switch:focus-visible {
+  outline: 2px solid #ECC84C;
+  outline-offset: 3px;
+  border-radius: 9999px;
+}
+.admin-accion {
+  color: #ECC84C;
+  background: rgba(212, 168, 39, 0.08);
+  border: 1px solid rgba(212, 168, 39, 0.25);
+  transition: all 0.2s ease;
+}
+.admin-accion:hover:not(:disabled) {
+  background: rgba(212, 168, 39, 0.18);
+  border-color: rgba(212, 168, 39, 0.55);
+  transform: translateY(-1px);
+}
+.admin-accion-peligro {
+  color: #F87171;
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.28);
+}
+.admin-accion-peligro:hover:not(:disabled) {
+  background: rgba(248, 113, 113, 0.18);
+  border-color: rgba(248, 113, 113, 0.6);
+}
+.admin-opcion-rol {
+  color: rgba(237, 232, 252, 0.8);
+  background: rgba(8, 7, 24, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+.admin-opcion-rol:hover:not(:disabled) {
+  border-color: rgba(212, 168, 39, 0.4);
+}
+.admin-opcion-rol[aria-pressed="true"] {
+  color: #ECC84C;
+  background: rgba(212, 168, 39, 0.1);
+  border-color: rgba(212, 168, 39, 0.6);
+  box-shadow: 0 0 0 3px rgba(212, 168, 39, 0.12);
+}
+
+/* ── Cajero: campo grande del código en la Vista General ── */
+.cajero-codigo-input {
+  background: rgba(8, 7, 24, 0.7);
+  border: 1.5px solid rgba(212, 168, 39, 0.3);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.cajero-codigo-input::placeholder {
+  color: rgba(237, 232, 252, 0.22);
+}
+.cajero-codigo-input:focus {
+  border-color: #ECC84C;
+  box-shadow: 0 0 0 4px rgba(236, 200, 76, 0.14);
+}
+
+/* ── Cajero: recuadro principal de canje y botón dorado ── */
+.cajero-canje {
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(212, 168, 39, 0.16), transparent 60%),
+    linear-gradient(170deg, #17123D 0%, #0D0A26 100%);
+  border: 1px solid rgba(212, 168, 39, 0.28);
+  box-shadow: 0 24px 60px rgba(4, 3, 16, 0.55);
+}
+.cajero-boton-oro {
+  background: linear-gradient(135deg, #F3D774 0%, #D4A827 55%, #B8891A 100%);
+  color: #2A1700;
+  box-shadow: 0 10px 26px rgba(212, 168, 39, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+.cajero-boton-oro:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(212, 168, 39, 0.45);
+}
+.cajero-boton-oro:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ── Navbar pública con sesión iniciada ── */
+.nav-avatar {
+  background: linear-gradient(135deg, #F3D774 0%, #D4A827 60%, #B8891A 100%);
+  color: #2A1700;
+  box-shadow: 0 0 0 2px rgba(8, 7, 24, 0.9), 0 0 0 3px rgba(212, 168, 39, 0.55);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+button.nav-avatar:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 2px rgba(8, 7, 24, 0.9), 0 0 0 3px #ECC84C, 0 6px 18px rgba(212, 168, 39, 0.4);
+}
+.nav-panel-btn {
+  color: #ECC84C;
+  background: rgba(212, 168, 39, 0.08);
+  border: 1px solid rgba(212, 168, 39, 0.45);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.nav-panel-btn:hover {
+  background: rgba(212, 168, 39, 0.16);
+  border-color: #ECC84C;
+  transform: translateY(-1px);
+}
+.nav-salir-btn {
+  color: rgba(237, 232, 252, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+.nav-salir-btn:hover {
+  color: #FCA5A5;
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+/* ── Cliente: filas de "Accesos rápidos" ── */
+.cliente-acceso {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(212, 168, 39, 0.14);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.cliente-acceso:hover {
+  background: rgba(212, 168, 39, 0.07);
+  border-color: rgba(212, 168, 39, 0.4);
+  transform: translateX(3px);
+}

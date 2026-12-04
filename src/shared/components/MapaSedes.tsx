@@ -6,7 +6,7 @@ import { SEDES, comoLlegarUrl, type Sede } from "@/shared/data/sedes";
 // Fichardo con el pin de ubicacion, recortado por el cliente (fondo ya
 // transparente). La copia "-web" solo esta reducida a 190x240 px y ajustada
 // al contenido; el original queda intacto en la misma carpeta.
-import pinFichardo from "@/imports/fichardo-mirage/fichardo-mirage-ubicacion-web.png";
+import pinFichardo from "@/imports/fichardo-navidad-mirage/fichardo-mirage-ubicacion-web.png";
 
 /** Marcador con la imagen de Fichardo, tal cual: sin fondo, sin brillo, sin
  *  sombra y sin animacion.

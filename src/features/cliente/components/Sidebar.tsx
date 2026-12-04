@@ -1,4 +1,4 @@
-import { Gift, History, Home, MapPin, Trophy, UserCircle } from "lucide-react";
+import { PiHouseDuotone, PiGiftDuotone, PiTrophyDuotone, PiMapPinDuotone, PiClockCounterClockwiseDuotone, PiUserCircleDuotone } from "react-icons/pi";
 import PanelSidebar, { type ModuloDef } from "@/shared/components/PanelSidebar";
 
 export type ModuleDef = ModuloDef;
@@ -12,32 +12,32 @@ export const MODULES: ModuleDef[] = [
   {
     id: "inicio",
     label: "Inicio",
-    icon: <Home size={17} strokeWidth={1.5} />,
+    icon: <PiHouseDuotone size={20} />,
   },
   {
     id: "mi-bono",
     label: "Mi Bono",
-    icon: <Gift size={17} strokeWidth={1.5} />,
+    icon: <PiGiftDuotone size={20} />,
   },
   {
     id: "premios",
     label: "Premios",
-    icon: <Trophy size={17} strokeWidth={1.5} />,
+    icon: <PiTrophyDuotone size={20} />,
   },
   {
     id: "sedes",
     label: "Sedes",
-    icon: <MapPin size={17} strokeWidth={1.5} />,
+    icon: <PiMapPinDuotone size={20} />,
   },
   {
     id: "historial",
     label: "Historial",
-    icon: <History size={17} strokeWidth={1.5} />,
+    icon: <PiClockCounterClockwiseDuotone size={20} />,
   },
   {
     id: "mi-perfil",
     label: "Mi Perfil",
-    icon: <UserCircle size={17} strokeWidth={1.5} />,
+    icon: <PiUserCircleDuotone size={20} />,
   },
 ];
 

@@ -10,7 +10,7 @@ import { TOTAL_POCKETS } from "../roulette/constants/roulette.constants";
 import type { RouletteSpinCommand } from "../roulette/types/roulette.types";
 import { useRuletaSonido } from "../roulette/hooks/useRuletaSonido";
 // Fichardo navideno (copia "-web" de fichardo-mirage-navideño.png, 387x400).
-import fichardo from "@/imports/fichardo-mirage/fichardo-mirage-navideno-web.png";
+import fichardo from "@/imports/fichardo-navidad-mirage/fichardo-mirage-navideno-web.png";
 import TerminosModal from "../components/TerminosModal";
 import { ListaBoletos } from "../components/PrizesSection";
 import { guardarBonoPendiente, useBonoPendiente } from "@/shared/bonoPendiente";

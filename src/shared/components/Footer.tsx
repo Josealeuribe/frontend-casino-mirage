@@ -1,12 +1,12 @@
 import { Instagram, ShieldAlert } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router";
-import { useAuth } from "@/features/auth/AuthContext";
+import { useAccesoCuenta } from "@/shared/hooks/useAccesoCuenta";
 import { NAV_LINKS, esVistaActiva } from "@/features/landing/navigation";
-import logoMirage from "@/imports/fichardo-mirage/logo-mirage-navidad-web.png";
-import logoSupersalud from "@/imports/logo-vigilado-supersalud.png";
-import logoColjuegos from "@/imports/logo-autoriza-coljuegos.webp";
-import imagenMayores18 from "@/imports/image+18.png";
-import bandaCondiciones from "@/imports/image-condiciones-coljuegos.png";
+import logoMirage from "@/imports/fichardo-navidad-mirage/logo-mirage-navidad-web.png";
+import logoSupersalud from "@/imports/legalidad/logo-vigilado-supersalud.png";
+import logoColjuegos from "@/imports/legalidad/logo-autoriza-coljuegos.webp";
+import imagenMayores18 from "@/imports/legalidad/image+18.png";
+import bandaCondiciones from "@/imports/legalidad/image-condiciones-coljuegos.png";
 
 const LEGAL_LINKS = [
   { label: "Términos y Condiciones", to: "/legal/terminos-y-condiciones" },
@@ -35,7 +35,7 @@ function SelloRegulador({ src, alt }: { src: string; alt: string }) {
 }
 
 export default function Footer() {
-  const { openLogin } = useAuth();
+  const acceso = useAccesoCuenta();
   const { pathname } = useLocation();
 
   return (
@@ -103,13 +103,13 @@ export default function Footer() {
               );
             })}
             <button
-              onClick={openLogin}
+              onClick={acceso.ir}
               className={enlaceFooter}
               style={{ color: "rgba(237,232,252,0.45)" }}
               onMouseEnter={(e) => { e.currentTarget.style.color = "#D4A827"; }}
               onMouseLeave={(e) => { e.currentTarget.style.color = "rgba(237,232,252,0.45)"; }}
             >
-              Iniciar Sesión
+              {acceso.texto}
             </button>
           </div>
 

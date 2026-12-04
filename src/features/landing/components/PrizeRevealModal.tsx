@@ -8,7 +8,7 @@ import { useCuentaRegresiva } from "@/shared/hooks/useCuentaRegresiva";
 import { SEDES } from "@/shared/data/sedes";
 // Copia "-web" recortada al dibujo y reducida a 357x340 px; el original
 // (fichardo-mirage-billetes.png, 1122x1402) queda intacto.
-import fichardoBilletes from "@/imports/fichardo-mirage/fichardo-mirage-billetes-web.png";
+import fichardoBilletes from "@/imports/fichardo-navidad-mirage/fichardo-mirage-billetes-web.png";
 
 interface Props {
   prize: Prize;

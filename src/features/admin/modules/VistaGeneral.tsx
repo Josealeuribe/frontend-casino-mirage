@@ -21,9 +21,9 @@ import { useAuth } from "@/features/auth/AuthContext";
 import { useAdminFetch } from "../useAdminFetch";
 import { AdminCargando, AdminError } from "../AdminStates";
 import { CASCADA, Conteo, ENTRADA, TituloTarjeta, pesos } from "../ui";
-import fondoTragamonedas from "@/imports/tragamonedas-modal.avif";
-import fichardoNavideno from "@/imports/fichardo-mirage/fichardo-mirage-navideno-web.png";
-import fichardoBilletes from "@/imports/fichardo-mirage/fichardo-mirage-billetes-web.png";
+import fondoTragamonedas from "@/imports/img-casino/tragamonedas-modal.avif";
+import fichardoNavideno from "@/imports/fichardo-navidad-mirage/fichardo-mirage-navideno-web.png";
+import fichardoBilletes from "@/imports/fichardo-navidad-mirage/fichardo-mirage-billetes-web.png";
 
 /** Color de acento de cada tarjeta, como triplete RGB para poder usarlo con
  *  distintas opacidades desde CSS (`rgb(var(--acento) / 0.2)`). */

@@ -4,7 +4,7 @@ import { useAuth } from "@/features/auth/AuthContext";
 import { PiGiftFill, PiTimerFill, PiXBold } from "react-icons/pi";
 import { useCuentaRegresiva } from "@/shared/hooks/useCuentaRegresiva";
 import type { BonoPendiente } from "@/shared/bonoPendiente";
-import fichardoBilletes from "@/imports/fichardo-mirage/fichardo-mirage-billetes-web.png";
+import fichardoBilletes from "@/imports/fichardo-navidad-mirage/fichardo-mirage-billetes-web.png";
 
 /** Aviso que sale al tocar "Registrarse" (navbar) cuando hay un bono de la
  *  ruleta ganado y aun sin reclamar dentro de sus 30 minutos. Ofrece

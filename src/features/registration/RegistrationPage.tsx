@@ -32,7 +32,7 @@ import {
 } from "@/shared/api/client";
 import type { Prize } from "@/features/landing/data/prizes";
 // Copia "-web" (357x340) de fichardo-mirage-billetes.png.
-import fichardoBilletes from "@/imports/fichardo-mirage/fichardo-mirage-billetes-web.png";
+import fichardoBilletes from "@/imports/fichardo-navidad-mirage/fichardo-mirage-billetes-web.png";
 
 type DocType = RegistroPayload["docType"];
 

@@ -5,7 +5,7 @@ import { Link } from "react-router";
 // los palos dibujados a mano que habia antes.
 import { GiSpades, GiHearts, GiDiamonds, GiClubs, GiPresent } from "react-icons/gi";
 import { PiPokerChipFill, PiUserCircleFill } from "react-icons/pi";
-import { useAuth } from "@/features/auth/AuthContext";
+import { useAccesoCuenta } from "@/shared/hooks/useAccesoCuenta";
 import PrizesSection from "../components/PrizesSection";
 import HowItWorksSection from "../components/HowItWorksSection";
 import VolverInicio from "@/shared/components/VolverInicio";
@@ -14,7 +14,7 @@ import Marquee from "@/shared/components/Marquee";
 import { MENSAJES_CINTA } from "../data/mensajesCinta";
 // Copia "-web" recortada al dibujo y reducida a 502x520 px; el original
 // (1254x1254, 1,8 MB) queda intacto en la misma carpeta.
-import fichardoBono from "@/imports/fichardo-mirage/fichardo-mirage-bono-web.png";
+import fichardoBono from "@/imports/fichardo-navidad-mirage/fichardo-mirage-bono-web.png";
 
 /** Los cuatro palos de la baraja, de Game Icons. */
 const PALOS = {
@@ -85,7 +85,7 @@ function CartaDestello({
  *  el cliente sabe que va a ganar antes de jugar, y la vista de juego queda
  *  limpia, sin distracciones. */
 export default function GiraYGanaPage() {
-  const { openLogin } = useAuth();
+  const acceso = useAccesoCuenta();
 
   return (
     <>
@@ -188,7 +188,7 @@ export default function GiraYGanaPage() {
                   sesión"); ahora es un boton propio, igual de visible que el
                   primario pero en contorno para no competir con el. */}
               <button
-                onClick={openLogin}
+                onClick={acceso.ir}
                 className="flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-bold transition-all duration-200"
                 style={{
                   border: "1px solid rgba(255,255,255,0.16)",
@@ -205,7 +205,7 @@ export default function GiraYGanaPage() {
                 }}
               >
                 <PiUserCircleFill size={19} />
-                Ya tengo cuenta
+                {acceso.conSesion ? acceso.texto : "Ya tengo cuenta"}
               </button>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Howl } from "howler";
-import sonidoGiro from "@/imports/ruleta-giro.wav";
-import sonidoPremio from "@/imports/ruleta-premio.wav";
+import sonidoGiro from "@/imports/audio-ruleta/ruleta-giro.wav";
+import sonidoPremio from "@/imports/audio-ruleta/ruleta-premio.wav";
 
 // El loop de "giro" es un tren de clics parejo (ver el script que lo generó,
 // scratchpad/generar-sonidos.mjs) -- la sensación de que la ruleta acelera y

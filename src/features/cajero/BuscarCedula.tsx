@@ -1,35 +1,57 @@
-import { useState } from "react";
-import { IdCard } from "lucide-react";
-import { ApiError, cajeroBuscarPorDocumento } from "@/shared/api/client";
+import { useRef, useState } from "react";
+import { motion, MotionConfig } from "motion/react";
 import {
-  cardStyle,
+  PiIdentificationCardFill,
+  PiMagnifyingGlassBold,
+  PiSpinnerGapBold,
+  PiInfoFill,
+  PiLightbulbFill,
+  PiTicketFill,
+  PiArrowRightBold,
+  PiEnvelopeSimpleFill,
+  PiDeviceMobileFill,
+  PiUserFocusFill,
+} from "react-icons/pi";
+import { ApiError, cajeroBuscarPorDocumento } from "@/shared/api/client";
+import { CASCADA, ENTRADA, TituloTarjeta } from "@/features/admin/ui";
+import {
   ErrorPill,
-  formatMonto,
-  inputStyle,
+  ExitoBanner,
   ResultadoCanjeCard,
   useConfirmarCanje,
   type ExitoCanje,
   type ResultadoVista,
 } from "./ResultadoCanje";
+import { Protocolo, Reglas, StatsMostrador, TarjetasSedeVigencia, useMostrador } from "./piezas";
+
+const CASOS = [
+  { icono: <PiEnvelopeSimpleFill size={15} />, texto: "No encuentra el correo con el código." },
+  { icono: <PiDeviceMobileFill size={15} />, texto: "No puede entrar a su cuenta desde el celular." },
+  { icono: <PiUserFocusFill size={15} />, texto: "Quieres revisar si ya tiene un bono asignado." },
+];
 
 // Mitad "documento" del antiguo BuscarCanje.tsx: sin el toggle de modo, y
 // como propia pantalla puede terminar en el mismo confirmar() -- si el
 // cliente ya tiene un bono pendiente, el cajero lo confirma desde aquí mismo
 // sin tener que saltar a la pantalla de "Canjear Código" a copiar nada.
-export default function BuscarCedula() {
+export default function BuscarCedula({ onIr }: { onIr?: (modulo: string) => void }) {
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [buscarError, setBuscarError] = useState("");
   const [resultado, setResultado] = useState<ResultadoVista | null>(null);
   const [sinBono, setSinBono] = useState(false);
   const [exito, setExito] = useState<ExitoCanje | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const { resumen, vigencia, vigenciaLista, recargar } = useMostrador();
 
   const { confirming, error: confirmError, setError: setConfirmError, confirmar } = useConfirmarCanje();
   const error = buscarError || confirmError;
 
   const buscar = async (e: React.FormEvent) => {
     e.preventDefault();
-    const docNumero = query.trim();
+    // Sin puntos, comas ni espacios: así se guarda el documento en el registro.
+    const docNumero = query.replace(/[\s.,-]/g, "").trim();
     if (!docNumero) return;
 
     setBuscarError("");
@@ -81,70 +103,105 @@ export default function BuscarCedula() {
       setResultado(null);
       setSinBono(false);
       setQuery("");
+      recargar();
+      inputRef.current?.focus();
     });
   };
 
   return (
-    <div className="space-y-5 max-w-2xl mx-auto">
-      <div className="text-center py-2">
-        <div
-          className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3"
-          style={{ background: "rgba(107,50,214,0.14)" }}
-        >
-          <IdCard size={26} color="#8B5CE8" strokeWidth={1.4} />
-        </div>
-        <h1 className="text-2xl font-bold text-white">Buscar cliente por cédula</h1>
-        <p className="text-sm mt-1.5 max-w-md mx-auto" style={{ color: "rgba(237,232,252,0.45)" }}>
-          Ingresa el número de documento del cliente para consultar si tiene un bono pendiente por canjear.
-        </p>
-      </div>
+    <MotionConfig reducedMotion="user">
+      <motion.div className="mx-auto max-w-[1400px] space-y-6" variants={CASCADA} initial="hidden" animate="show">
+        <motion.div variants={ENTRADA}>
+          <h1 className="text-2xl font-black text-white md:text-3xl" style={{ letterSpacing: "-0.02em" }}>Buscar por cédula</h1>
+          <p className="mt-1 text-sm" style={{ color: "rgba(237,232,252,0.5)" }}>
+            Encuentra el bono de un cliente con su número de documento, sin necesidad del código.
+          </p>
+        </motion.div>
 
-      {exito && (
-        <div
-          className="rounded-xl px-5 py-4 flex items-start gap-3"
-          style={{ background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.25)" }}
-        >
-          <span style={{ color: "#10B981", fontSize: "1.25rem", lineHeight: 1 }}>✓</span>
-          <div>
-            <p className="text-sm font-semibold" style={{ color: "#6EE7B7" }}>Canje confirmado</p>
-            <p className="text-sm mt-0.5" style={{ color: "rgba(237,232,252,0.7)" }}>
-              Se entregó <strong>{exito.premio}</strong> ({formatMonto(exito.monto)}) a <strong>{exito.cliente}</strong>.
-            </p>
+        <TarjetasSedeVigencia vigencia={vigencia} lista={vigenciaLista} />
+        <StatsMostrador resumen={resumen} compacto />
+
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
+          {/* ── Columna principal: buscador + resultado ────── */}
+          <div className="space-y-5 xl:col-span-8">
+            <motion.section variants={ENTRADA} className="cajero-canje relative overflow-hidden rounded-3xl px-5 py-8 text-center md:px-10 md:py-12">
+              <motion.span
+                className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl"
+                style={{ color: "#ECC84C", background: "rgba(212,168,39,0.1)", border: "1px solid rgba(212,168,39,0.4)" }}
+                animate={{ y: [0, -4, 0] }}
+                transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <PiIdentificationCardFill size={28} />
+              </motion.span>
+              <h2 className="mt-5 text-2xl font-black text-white md:text-3xl">Buscar cliente por documento</h2>
+              <p className="mx-auto mt-2 max-w-md text-sm" style={{ color: "rgba(237,232,252,0.55)" }}>
+                Escribe el número de documento del cliente para ver si tiene un bono pendiente por canjear.
+              </p>
+
+              <form onSubmit={buscar} className="mx-auto mt-7 flex max-w-lg gap-3">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  inputMode="numeric"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Ej. 1023456789"
+                  aria-label="Número de documento"
+                  className="cajero-codigo-input min-w-0 flex-1 rounded-2xl px-3 py-4 text-center text-lg font-bold tracking-[0.12em] text-white outline-none sm:px-5 sm:text-xl"
+                  autoComplete="off"
+                  spellCheck={false}
+                  autoFocus
+                />
+                <button
+                  type="submit"
+                  disabled={loading || !query.trim()}
+                  aria-label="Buscar cliente"
+                  className="cajero-boton-oro flex w-14 flex-shrink-0 items-center justify-center rounded-2xl sm:w-16"
+                >
+                  {loading ? <PiSpinnerGapBold size={22} className="animate-spin" /> : <PiMagnifyingGlassBold size={22} />}
+                </button>
+              </form>
+
+              <p className="mx-auto mt-4 flex max-w-lg items-start justify-center gap-1.5 text-[11px] leading-snug" style={{ color: "rgba(237,232,252,0.4)" }}>
+                <PiInfoFill size={13} className="mt-px flex-shrink-0" style={{ color: "#D4A827" }} />
+                Solo el número, sin puntos ni espacios. Siempre compara con la cédula física antes de entregar.
+              </p>
+            </motion.section>
+
+            {exito && <ExitoBanner exito={exito} />}
+            {error && <ErrorPill message={error} />}
+            {resultado && (
+              <ResultadoCanjeCard resultado={resultado} sinBono={sinBono} confirming={confirming} onConfirmar={onConfirmar} />
+            )}
+          </div>
+
+          {/* ── Columna lateral ────────────────────────────── */}
+          <div className="space-y-5 xl:col-span-4">
+            <motion.section variants={ENTRADA} className="admin-card rounded-3xl p-5 md:p-6">
+              <TituloTarjeta icono={<PiLightbulbFill size={19} />} titulo="¿Cuándo usarla?" sub="Si el cliente no tiene su código a la mano" />
+              <ul className="space-y-2.5">
+                {CASOS.map((c) => (
+                  <li key={c.texto} className="admin-subpanel flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px]" style={{ color: "rgba(237,232,252,0.75)" }}>
+                    <span className="flex-shrink-0" style={{ color: "#ECC84C" }}>{c.icono}</span>
+                    {c.texto}
+                  </li>
+                ))}
+              </ul>
+              {onIr && (
+                <button
+                  onClick={() => onIr("canjear-codigo")}
+                  className="mt-4 inline-flex items-center gap-2 text-xs font-bold transition-colors hover:text-white"
+                  style={{ color: "#ECC84C" }}
+                >
+                  <PiTicketFill size={15} /> ¿Tiene el código? Canjéalo directamente <PiArrowRightBold size={12} />
+                </button>
+              )}
+            </motion.section>
+            <Protocolo vertical />
+            <Reglas />
           </div>
         </div>
-      )}
-
-      <div className="rounded-xl p-5" style={cardStyle}>
-        <form onSubmit={buscar} className="flex gap-3">
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Número de documento"
-            style={inputStyle}
-            onFocus={(e) => { e.target.style.borderColor = "rgba(107,50,214,0.55)"; }}
-            onBlur={(e) => { e.target.style.borderColor = "rgba(255,255,255,0.09)"; }}
-            autoFocus
-          />
-          <button
-            type="submit"
-            disabled={loading || !query.trim()}
-            className="px-6 rounded-xl font-semibold text-sm whitespace-nowrap transition-all"
-            style={{
-              background: loading || !query.trim() ? "rgba(107,50,214,0.35)" : "linear-gradient(135deg, #6B32D6, #1A5ED8)",
-              color: "#fff",
-            }}
-          >
-            {loading ? "Buscando..." : "Buscar"}
-          </button>
-        </form>
-      </div>
-
-      {error && <ErrorPill message={error} />}
-
-      {resultado && (
-        <ResultadoCanjeCard resultado={resultado} sinBono={sinBono} confirming={confirming} onConfirmar={onConfirmar} />
-      )}
-    </div>
+      </motion.div>
+    </MotionConfig>
   );
 }

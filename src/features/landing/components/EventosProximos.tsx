@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 // Copia "-web" recortada al dibujo y reducida a 441x520 px; el original
 // (1122x1402) queda intacto en la misma carpeta.
-import fichardoProximamente from "@/imports/fichardo-mirage/fichardo-mirage-proximamente-web.png";
+import fichardoProximamente from "@/imports/fichardo-navidad-mirage/fichardo-mirage-proximamente-web.png";
 
 /** Agenda de eventos.
  *

@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Menu } from "lucide-react";
+import { PiSignOutBold, PiSquaresFourFill } from "react-icons/pi";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useAuth } from "@/features/auth/AuthContext";
 import { NAV_LINKS, esVistaActiva } from "../navigation";
-import logoMirage from "@/imports/fichardo-mirage/logo-mirage-navidad-web.png";
+import logoMirage from "@/imports/fichardo-navidad-mirage/logo-mirage-navidad-web.png";
 import { useBonoPendiente } from "@/shared/bonoPendiente";
 import AvisoBonoPendiente from "@/shared/components/AvisoBonoPendiente";
 
@@ -26,6 +27,17 @@ export default function Navbar() {
   const [avisoBono, setAvisoBono] = useState(false);
   const irARegistro = () => (bonoPendiente ? setAvisoBono(true) : openRegistro());
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const etiquetaPanel = user?.role === "admin" ? "Panel admin" : user?.role === "cajero" ? "Panel cajero" : "Mi cuenta";
+  const inicial = (user?.name ?? "U").trim()[0]?.toUpperCase() ?? "U";
+  const irAlPanel = () => {
+    setMenuOpen(false);
+    navigate(user?.role === "admin" ? "/admin" : user?.role === "cajero" ? "/cajero" : "/cuenta");
+  };
+  const salir = () => {
+    setMenuOpen(false);
+    logout();
+  };
 
   return (
     <nav
@@ -185,31 +197,31 @@ export default function Navbar() {
       <div className="col-start-3 flex items-center gap-2.5 justify-self-end">
         {user ? (
           <>
+            {/* Escritorio/tablet (md+): pastilla dorada al panel + botón
+                redondo de salir. En celular solo queda el avatar; el resto
+                vive en el menú desplegable para no montarse sobre el logo. */}
             <button
-              onClick={() => navigate(user.role === "admin" ? "/admin" : user.role === "cajero" ? "/cajero" : "/cuenta")}
-              className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200"
-              style={{
-                border: "1px solid rgba(107,50,214,0.5)",
-                color: "#8B5CE8",
-                background: "rgba(107,50,214,0.1)",
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(107,50,214,0.2)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(107,50,214,0.1)"; }}
+              onClick={irAlPanel}
+              className="nav-panel-btn hidden md:flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-sm font-bold whitespace-nowrap"
             >
-              {user.role === "admin" ? "Panel admin" : user.role === "cajero" ? "Panel cajero" : "Mi cuenta"}
+              <span className="nav-avatar flex h-7 w-7 items-center justify-center rounded-full text-xs font-black">{inicial}</span>
+              {etiquetaPanel}
             </button>
             <button
-              onClick={logout}
-              className="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200"
-              style={{
-                border: "1px solid rgba(255,255,255,0.12)",
-                color: "rgba(237,232,252,0.55)",
-                background: "transparent",
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = "#EDE8FC"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = "rgba(237,232,252,0.55)"; }}
+              onClick={salir}
+              className="nav-salir-btn hidden md:flex h-10 w-10 items-center justify-center rounded-full"
+              aria-label="Cerrar sesión"
+              title="Cerrar sesión"
             >
-              Cerrar Sesión
+              <PiSignOutBold size={17} />
+            </button>
+            <button
+              onClick={irAlPanel}
+              className="nav-avatar flex h-9 w-9 items-center justify-center rounded-full text-sm font-black md:hidden"
+              aria-label={etiquetaPanel}
+              title={etiquetaPanel}
+            >
+              {inicial}
             </button>
           </>
         ) : (
@@ -290,6 +302,28 @@ export default function Navbar() {
               </Link>
             );
           })}
+
+          {/* Con sesión, en celular: tarjeta del usuario con acceso al panel
+              y salir (arriba solo cabe el avatar). */}
+          {user && (
+            <div className="mx-4 mt-3 rounded-2xl p-3 md:hidden" style={{ background: "rgba(212,168,39,0.06)", border: "1px solid rgba(212,168,39,0.22)" }}>
+              <div className="flex items-center gap-3 px-1">
+                <span className="nav-avatar flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-sm font-black">{inicial}</span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: "rgba(237,232,252,0.4)" }}>Conectado como</p>
+                  <p className="truncate text-sm font-bold text-white">{user.name}</p>
+                </div>
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <button onClick={irAlPanel} className="nav-panel-btn flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[13px] font-bold">
+                  <PiSquaresFourFill size={15} /> {etiquetaPanel}
+                </button>
+                <button onClick={salir} className="nav-salir-btn flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[13px] font-semibold">
+                  <PiSignOutBold size={15} /> Salir
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Los botones de cuenta solo aparecen aqui cuando no caben arriba. */}
           {!user && (
